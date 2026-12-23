@@ -1,0 +1,57 @@
+/* 23 Dec round 3: short pages (see hv-pages.js) */
+html:not([data-page]) main>*:not(.hero):not(.facts):not(#hvHub){display:none!important}
+html[data-page] main>*:not(.hv-keep):not(.hv-pagehead):not(.hv-tabs){display:none!important}
+html[data-page] main>.hv-keep.hv-tabhide{display:none!important}
+html[data-page] .hv-pagehead{min-height:0!important;padding-block:clamp(1.6rem,4vw,3rem)!important}
+html[data-page] .hv-pagehead .lede{max-width:40rem}
+.hv-tabs{position:sticky;top:64px;z-index:20;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.7rem max(16px,calc((100vw - 72rem)/2));background:#f4f1e8;border-bottom:1px solid rgba(0,0,0,.1)}
+.hv-tabs::-webkit-scrollbar{display:none}
+.hv-tabs button{flex:none;min-height:44px;padding:0 1.1rem;border-radius:999px;border:1.5px solid #24493a;background:transparent;color:#24493a;font:600 1rem/1 var(--f-body);cursor:pointer;white-space:nowrap}
+.hv-tabs button[aria-selected="true"]{background:#24493a;color:#f4f1e8}
+html[data-page] main>.hv-keep{padding-block:clamp(1.8rem,4vw,3rem)!important}
+/* home hub */
+.hv-hub{padding:clamp(1.6rem,4vw,3rem) 0;background:#f4f1e8}
+.hv-hubh{font:400 clamp(1.6rem,3vw,2.4rem)/1.1 var(--f-display);margin:0 0 1.1rem}
+.hv-hubgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,1.5vw,1.1rem)}
+.hv-card{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/10;color:#f4f1e8;text-decoration:none;background:#24493a}
+.hv-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.hv-card:hover img{transform:scale(1.04)}
+.hv-card span{position:absolute;inset:auto 0 0 0;padding:2.2rem .9rem .8rem;background:linear-gradient(0deg,rgba(14,26,19,.88),rgba(14,26,19,0))}
+.hv-card b{display:block;font:400 clamp(1.15rem,1.6vw,1.45rem)/1.15 var(--f-display)}
+.hv-card small{display:block;font-size:.95rem;opacity:.92;margin-top:.2rem}
+@media(max-width:700px){
+ .hv-hubgrid{grid-template-columns:1fr 1fr}
+ .hv-card{aspect-ratio:4/5}
+ .hv-card small{font-size:.9rem;line-height:1.25}
+ html:not([data-page]) .hv-links{display:none!important}
+}
+
+/* walks page: two walks beside the map, the rest behind "Show all 12 walks" */
+html[data-page="walks"] #wlist.hv-short .walk:nth-of-type(n+5){display:none}
+html[data-page] #cabins .cabin-teaser{margin:0}
+/* compact footer on phones (the menu already lists every page) */
+@media(max-width:700px){
+ footer .wrap>div:nth-child(3){display:none!important}
+ footer{padding-block:1.6rem!important}
+ footer .wrap{gap:1rem!important}
+ html[data-page] .hv-pagehead .lede{font-size:1rem}
+ html[data-page] .hv-pagehead{padding-block:1.2rem!important}
+}
+@media(max-width:700px){
+ html[data-page="walks"] #wlist.hv-short .walk:nth-of-type(n+4){display:none}
+ html[data-page] .hv-pagehead .hv-back{margin-bottom:.4rem}
+}
+/* shorter lists until "show more" (all items stay one tap away) */
+html[data-page="wildlife"] #spGrid:not(.hv-all)>*:nth-child(n+13){display:none}
+html[data-page="nearby"] #venues:not(.hv-all)>li:nth-child(n+9){display:none}
+@media(max-width:700px){
+ html[data-page="wildlife"] #spGrid:not(.hv-all)>*:nth-child(n+7){display:none}
+ html[data-page="nearby"] #venues:not(.hv-all)>li:nth-child(n+7){display:none}
+ html[data-page="stay"] .kbyg{grid-template-columns:1fr 1fr!important;gap:.6rem!important}
+ html[data-page="stay"] .kbyg .card{padding:.8rem!important}
+ html[data-page="stay"] .kbyg .ico{display:none}
+ #bookForm{display:grid!important;grid-template-columns:1fr 1fr;gap:.2rem .7rem}
+ #bookForm>*{grid-column:span 1;min-width:0}
+ #bookForm>.full,#bookForm>label.check,#bookForm>p,#bookForm>label:has(textarea),#bookForm>label:has([name=email]),#bookForm>label:has([name=van]),#bookForm>label:has([name=site]),#bookForm>label:has(#wood),#bookForm>label:has(input[type=checkbox]){grid-column:1/-1}
+ #bookForm input,#bookForm select{min-width:0;width:100%}
+}

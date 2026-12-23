@@ -1,0 +1,165 @@
+/* round 2: tap-to-call + directions, short phone homepage, wide nearby layout, form thank-you, sample-photo tags */
+.hv-hb{display:inline-flex;align-items:center;gap:.4rem;color:#f4f1e8;text-decoration:none;font-weight:600;font-size:.92rem;padding:.5rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.28);min-height:42px;white-space:nowrap}
+.hv-hb svg{width:18px;height:18px;flex:none}
+.hv-hb:hover{background:rgba(255,255,255,.1)}
+.hv-cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.hv-cta .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;text-decoration:none}
+.hv-cta .btn svg{width:18px;height:18px;flex:none}
+.hv-cta .hv-callb,.hv-cta .hv-dirb{background:rgba(244,241,232,.12);color:#f4f1e8;border:1.5px solid rgba(244,241,232,.7);backdrop-filter:blur(4px)}
+.hv-cta .hv-bk{display:none}
+@media(max-width:1199px){.hv-hb{padding:0;width:42px;justify-content:center}.hv-hb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header.top .brand .bx{display:none}}
+@media(max-width:899px){
+ header.top .brand .bx{display:none}
+ header.top .wrap{gap:.4rem}
+ .hv-hb{padding:0;width:42px;justify-content:center}
+ .hv-hb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .hv-hb svg{width:20px;height:20px}
+ header.top .hv-menu{margin:0}
+ header.top .brand{margin-right:auto}
+ .hv-cta .hv-bk{display:inline-flex}
+}
+@media(max-width:380px){header.top .brand svg{display:inline}}
+@media(max-width:520px){header.top .hv-bookh{display:none!important}.hv-cta{gap:.5rem}.hv-cta .btn{flex:1 1 100%;justify-content:center}}
+footer .hv-sm,footer small{opacity:.7}
+/* sample photo tag */
+.hv-samp{position:absolute;right:6px;bottom:6px;z-index:2;font:500 .62rem/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(20,30,24,.55);padding:.22rem .4rem;border-radius:4px;pointer-events:none}
+/* thank-you */
+.hv-thanks{background:#eef3e6;border:1.5px solid #3f7a4e;border-radius:14px;padding:1.2rem 1.3rem;color:#1c2219}
+.hv-thanks h3{margin:0 0 .4rem;font:400 1.5rem/1.15 var(--f-display)}
+.hv-thanks p{margin:.3rem 0}
+.hv-thanks a{color:#24493a;font-weight:700}
+.hv-thanks .hv-copy{margin-top:.6rem;display:flex;gap:.6rem;flex-wrap:wrap}
+form.wait+.hv-thanks{margin-top:.8rem;background:#f4f1e8}
+form.hv-sent{display:none!important}
+/* phone homepage: short */
+.hv-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.05rem 0;font:400 1.35rem/1.2 var(--f-display);min-height:56px}
+.hv-fold>summary::-webkit-details-marker{display:none}
+.hv-fold>summary::after{content:"+";font:500 1.6rem/1 var(--f-body);color:#9a6a1c}
+.hv-fold[open]>summary::after{content:"\2212"}
+.hv-fold>summary small{display:block;font:500 .78rem/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6b5a3a;margin-bottom:.25rem}
+.hv-links{display:none}
+@media(max-width:700px){
+ html:not([data-page]) #wildlife,html:not([data-page]) #host-sec,html:not([data-page]) .m3d-facts,html:not([data-page]) .game-card,html:not([data-page]) .m3d-note,html:not([data-page]) .pack,html:not([data-page]) .cabin-teaser img,html:not([data-page]) .gallery img:nth-child(n+5),html:not([data-page]) #photoMore,html:not([data-page]) .facts,html:not([data-page]) .stayimg:not(.cabin-teaser .stayimg){display:none!important}
+ html:not([data-page]) section{padding-block:1.4rem!important}
+ html:not([data-page]) .hv-foldsec{padding-block:0!important;border-top:1px solid rgba(0,0,0,.1)}
+ html:not([data-page]) .hv-foldsec .head>h2{display:none}
+ html:not([data-page]) .hv-foldsec .head .eyebrow{display:none}
+ html:not([data-page]) #explore .head{display:none}
+ html:not([data-page]) #explore{padding-block:.8rem!important}
+ html:not([data-page]) .kbyg{grid-template-columns:1fr 1fr!important;gap:.6rem!important}
+ html:not([data-page]) .kbyg .card{padding:.8rem!important}
+ html:not([data-page]) .kbyg .card .muted{font-size:.85rem}
+ html:not([data-page]) .kbyg .ico{display:none}
+ html:not([data-page]) .hv-links{display:grid;grid-template-columns:1fr;gap:.6rem;padding:1.4rem 16px}
+ html:not([data-page]) .hv-links a{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:.7rem 1rem;border-radius:14px;background:#24493a;color:#f4f1e8;text-decoration:none;font-weight:700}
+ html:not([data-page]) .hv-links a small{display:block;font-weight:500;opacity:.8;font-size:.82rem}
+ html:not([data-page]) .hv-links a::after{content:"\2192";font-size:1.3rem;color:#e9b457}
+ html:not([data-page]) #faq details:nth-child(n+4){display:none}
+ html:not([data-page]) #quick,html:not([data-page]) .hv-divider,html:not([data-page]) #hvEatTeaser,html:not([data-page]) .cabin-teaser,html:not([data-page]) .stay .callout,html:not([data-page]) .stay .chips,html:not([data-page]) .intro .text p:nth-child(2),html:not([data-page]) .m3d-cta .m3d-full,html:not([data-page]) footer .ack,html:not([data-page]) footer .wrap>div:nth-child(3),html:not([data-page]) .summary small,html:not([data-page]) #host-sec,html:not([data-page]) .gallery img:nth-child(n+3){display:none!important}
+ html:not([data-page]) .sites-note,html:not([data-page]) #sites .head .muted{display:none}
+}
+/* nearby page: map and cards side by side on wide screens */
+@media(min-width:1000px){
+ html[data-page="nearby"] #eat>.wrap{max-width:min(96vw,96rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(1.5rem,3vw,3rem);align-items:start}
+ html[data-page="nearby"] #eat>.wrap>.nmap{grid-column:1;grid-row:1 / span 6;position:sticky;top:76px;margin:0;max-width:none}
+ html[data-page="nearby"] #eat>.wrap>.nmap svg{max-width:none;width:100%}
+ html[data-page="nearby"] #eat>.wrap>:not(.nmap){grid-column:2}
+ html[data-page="nearby"] #eat .venues{grid-template-columns:1fr}
+}
+@media(min-width:1500px){
+ html[data-page="nearby"] #eat .venues{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1000px){html[data-page="nearby"] #eat>.wrap{padding-top:1.2rem}html[data-page="nearby"] #eat{padding-top:1rem!important}html[data-page="nearby"] .hv-pagehead{min-height:0!important}}
+
+/* round 3: readable text on phone, stronger headline backing, shorter phone home */
+@media(max-width:700px){
+ html body .eyebrow,html body .price-row small,html body .grade,html body .wstats span,html body .wleg span,html body .wnote,html body .walk-tips div,html body .walk-tips b,html body .example,
+ html body .cal .dow,html body .grid button.day b,html body .grid button.day small,html body .calbar .legend span,html body a>span>small,
+ html body form.book label,html body form.book label.full,html body form.book label.check,html body .summary .eyebrow,html body dl.record dt,html body .seasons .m,html body .seasons .temp,
+ html body ol.pre li span,html body ol.pre li p,html body footer h2,html body footer ul li small,html body .mbar small,
+ html body figure.vid figcaption b,html body figure.vid figcaption small,html body figcaption small a,html body .hl-sub,html body .sp-badge,html body .sp-card .sp-body p,html body .sp-card .sp-body i,html body .sp-meta,html body .sp-credit,html body .sp-credit a,
+ html body .sp-chips button,html body .sp-chips button small,html body .sp-opts label,html body .sp-count,html body .sp-months span small,html body .sp-info summary,html body .sp-info p,html body .credits,html body .ack,html body #pv button,
+ html body .within,html body figure.nmap figcaption,html body .filters button,html body .filters button span,html body .sortnote,html body .venues .loc,html body .venues .dist,html body .venues .dist small,html body .venues p,html body .vmeta a,html body .vmeta span,html body .badges .badge{font-size:1rem!important;line-height:1.35}
+ html body .hv-samp{font-size:1rem!important;padding:.15rem .35rem}
+ html body .grid button.day{min-width:0;padding-inline:0}
+ html body .sp-months{flex-wrap:wrap}
+ /* shorter phone home: drop the repeated land photo section (nearby/3D links already above) */
+ html:not([data-page]) section.band:not([id]):not(.hv-foldsec){display:none!important}
+}
+/* headline backing over photos at tablet and desktop */
+@media(min-width:700px){
+ .hero .shade{background:linear-gradient(100deg,rgba(8,16,12,.93) 0%,rgba(8,16,12,.88) 40%,rgba(8,16,12,.55) 62%,rgba(8,16,12,.1) 85%),linear-gradient(0deg,rgba(8,16,12,.6) 0%,rgba(8,16,12,0) 40%)}
+ .hv-pagehead::before{background:linear-gradient(100deg,rgba(8,16,12,.93) 0%,rgba(8,16,12,.88) 45%,rgba(8,16,12,.55) 68%,rgba(8,16,12,.2) 100%)}
+ .hero h1,.hv-pagehead h1,.hero .lede,.hv-pagehead p.lede{text-shadow:0 2px 14px rgba(0,0,0,.55)}
+}
+/* desktop home: wildlife shows four animals (the rest live on the wildlife page); nearby appears once; gallery trimmed to eight */
+@media(min-width:701px){
+ html:not([data-page]) #nearby{display:none!important}
+ html:not([data-page]) .gallery img:nth-child(n+9){display:none!important}
+}
+@media(max-width:700px){
+ html body .ask-topics button,html body .ask-out .note,html body .ask-out button,html body #askOut *{font-size:1rem!important}
+ html:not([data-page]) #explore{display:none!important}
+}
+
+/* round 5: wildlife shows 8 cards first (one list, no repeated highlights); wide screens: FAQ in two columns, booking summary follows, nearby map column balanced */
+@media(min-width:1000px){
+ html:not([data-page]) #faq .faq{align-items:start}
+ html:not([data-page]) #faq .faq>div:not(.head){display:grid;grid-template-columns:1fr 1fr;column-gap:2.5rem;align-items:start}
+ html:not([data-page]) #faq .faq>div:not(.head) details:first-child{border-top:1px solid rgba(0,0,0,.12)}
+ html:not([data-page]) .book-grid{align-items:start}
+ html:not([data-page]) .book-grid .summary{position:sticky;top:84px}
+ html[data-page="nearby"] #eat>.wrap>.nmap{position:static;grid-row:2}
+ html[data-page="nearby"] #eat>.wrap>.guide-tools{grid-column:1;grid-row:1}
+ html[data-page="nearby"] #eat>.wrap>.guide-top{grid-column:1;grid-row:3}
+ html[data-page="nearby"] #eat>.wrap>#venues{grid-column:2;grid-row:1 / span 3}
+ html[data-page="nearby"] #eat>.wrap>.guide-more{grid-column:2;grid-row:4}
+ html[data-page="nearby"] #eat>.wrap>.head{grid-column:1 / -1}
+}
+
+/* 23 Dec: wide-screen home folds (see hv-polish3.js foldDesk) */
+@media(min-width:701px){
+ html:not([data-page]) .hv-foldd{padding-block:0!important;border-top:1px solid rgba(0,0,0,.1)}
+ html:not([data-page]) .hv-foldd .hv-fold>summary{padding:1.4rem 0;font-size:1.7rem}
+ html:not([data-page]) .hv-foldd .hv-fold[open]{padding-bottom:2.2rem}
+ html:not([data-page]) .hv-foldd .hv-fold>summary~.head>h2,html:not([data-page]) .hv-foldd .hv-fold>summary~.head>.eyebrow{display:none}
+ html:not([data-page]) .hv-divider{display:none!important}
+ html:not([data-page]) section.band:not([id]):not(.hv-foldsec):not(#hvEatTeaser){display:none!important}
+}
+
+/* 23 Dec: closing banner on wildlife and nearby: centre the line under the heading */
+.hv-closing{text-align:center}
+.hv-closing p{margin-inline:auto;max-width:40rem;text-align:center}
+
+/* 23 Dec: walks + 3D map on their own page (walks.html) */
+html[data-page="walks"] #walks>.wrap>.head>.eyebrow,html[data-page="walks"] #walks>.wrap>.head>h2{display:none}
+html:not([data-page]) #walks,html:not([data-page]) #explore{display:none!important}
+
+html[data-page="walks"] main{display:flex;flex-direction:column}
+html[data-page="walks"] .hv-pagehead{order:0}html[data-page="walks"] #walks{order:1}html[data-page="walks"] #explore{order:2}
+/* phone home: keep real photos on the page (walks teaser photo row) */
+@media(max-width:700px){
+ html:not([data-page]) .hv-teaser .pics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4rem;margin-top:1rem}
+ html:not([data-page]) .hv-teaser .pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+ html:not([data-page]) .hv-teaser .hv-tlist{display:none}
+}
+@media(max-width:700px){html:not([data-page]) .hv-teaser .head>.muted{display:none}html:not([data-page]) .hv-teaser{padding-block:1.2rem!important}}
+@media(max-width:700px){html:not([data-page]) .intro .text p{display:none}}
+
+/* 23 Dec colour gate (ALL_RULES_LIVE v3, rule 3): cream page, one deep green for bars, cards and footer,
+   gold ONLY on main buttons, no pastel bands, lighter hero shade (not gloomy) */
+html body .eyebrow,html body .siteinfo .num,html body .fauna .when,html body .venues .dist,html body .near li span,html body .seasons .temp,html body .qa .tag,html body .callout b,html body ol.pre li span{color:var(--gum)!important}
+html body #explore .eyebrow,html body #host-sec .eyebrow,html body .hv-pagehead .eyebrow,html body footer h4,html body footer h2,html body .summary .eyebrow,html body .hv-note b,html body .m3d-facts b{color:#e8dfc8!important}
+html body .hero h1 em{color:#efe2c4!important}
+html body summary::after,html body .hv-fold>summary::after,html body .vids-h::before{color:var(--gum)!important}
+html body .hv-links a::after{color:#f4f1e8!important}
+html body .callout{border-color:var(--gum)!important;background:#f1ebdd!important}
+html body .badge,html body .sp-badge{background:#e6dfcd!important;color:#24493a!important;border-color:transparent!important}
+html body #walks,html body #dates,html body #wildlife,html body #species,html body #know,html body #book,html body #sites,html[data-page] body #nearby,html body #hvSpeciesTeaser,html body .hv-teaser{background:#efe9da!important}
+html body .sp-img.none{background:#e7e1d1!important}
+@media(min-width:700px){
+ .hero .shade{background:linear-gradient(100deg,rgba(20,34,26,.84) 0%,rgba(20,34,26,.72) 40%,rgba(20,34,26,.35) 62%,rgba(20,34,26,0) 85%),linear-gradient(0deg,rgba(20,34,26,.45) 0%,rgba(20,34,26,0) 40%)!important}
+ .hv-pagehead::before{background:linear-gradient(100deg,rgba(20,34,26,.84) 0%,rgba(20,34,26,.72) 45%,rgba(20,34,26,.35) 68%,rgba(20,34,26,.1) 100%)!important}
+}
+html body .hero .eyebrow,html body .cabin-teaser .eyebrow,html body .hv-closing .eyebrow,html body .game-card .eyebrow{color:#e8dfc8!important}
+@media(max-width:700px){html:not([data-page]) .hv-teaser .pics{grid-template-columns:1fr 1fr 1fr 1fr}}

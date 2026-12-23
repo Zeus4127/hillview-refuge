@@ -1,0 +1,257 @@
+/* Hill View polish layer (15 Dec 2026): brighter colour, easier reading, phone menu.
+   Loaded after the site's own styles; changes look only, never data or bookings. */
+:root,:root[data-theme="light"]{--bg:#f4efe3;--surface:#e6eddc;--card:#fffdf7;--ink:#1c2219;--muted:#4c5447;--line:#d5d8c6;--gum:#2f5a3c;--gum-2:#3f7350;--lichen:#b5761d;--wrap:80rem;color-scheme:light}
+@media (prefers-color-scheme:dark){:root[data-theme="light"]{--bg:#f4efe3;--surface:#e6eddc;--card:#fffdf7;--ink:#1c2219;--muted:#4c5447;--line:#d5d8c6;--gum:#2f5a3c;--gum-2:#3f7350;--lichen:#b5761d;color-scheme:light}}
+/* wider gutters on tablets and laptops, bigger type on big screens */
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{padding-left:44px;padding-right:44px}}
+@media (min-width:1400px){html{font-size:106.25%}}
+/* header and footer: deep eucalypt green, not near-black */
+header.top{background:#234733;box-shadow:0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(20,40,28,.18)}
+footer{background:#21412f}
+#explore{background:linear-gradient(180deg,#1d4a5a 0%,#25586a 100%);color:#f1f4f2}
+#explore .muted{color:#cfe0e4}
+/* colour bands down the page instead of one long beige document */
+#stay{background:#f4efe3}
+#sites{background:#e3ecd8}
+#dates{background:#e5eef2}
+#refuge{background:#f1e3c6}
+#wildlife{background:#e3ecd8}
+#species{background:#f4efe3}
+#know{background:#e5eef2}
+#eat{background:#f1e8d4}
+#book{background:#e3ecd8}
+#faq{background:#f1e3c6}
+#host-sec{background:#2f5a3c;color:#f4f1e8}
+#host-sec .muted,#host-sec .eyebrow{color:#e8d7a8}
+/* hero: headline sized so the date bar sits on the first screen */
+.hero h1{font-size:clamp(2.6rem,6.1vw,5.6rem);max-width:13.5ch}
+@media (min-width:700px) and (max-height:820px){.hero h1{font-size:clamp(2.6rem,5.4vw,4.6rem)}.hero .lede{margin-top:.8rem}}
+/* the stats strip: fifth figure spans the row on phones */
+@media (max-width:699px){.facts .wrap>div:last-child:nth-child(odd){grid-column:1/-1}}
+/* small labels readable */
+.eyebrow{color:#a5650f}
+.venues .loc,.fauna .sci,.fauna .when,.walk .grade{font-size:.76rem}
+.sp-body p,.sp-body i{font-size:.84rem}
+/* cards get depth */
+.walk,.fauna .pic,.sp-card,.venues li,.cal,.book-card{box-shadow:0 1px 2px rgba(30,40,25,.06),0 8px 24px rgba(30,40,25,.07)}
+.fauna .pic{border-radius:16px}
+/* photos stand on their own: the cartoon badge only shows when there's no photo */
+.fauna .pic.has-photo .tn,.fauna .pic.has-photo .ph{display:none}
+/* the clip-art plants between sections are gone */
+.fl-lane{display:none!important}
+/* "not here" chips read as a clear no, not a mistake */
+.chip.no{text-decoration:none;background:transparent;border-style:dashed;color:var(--muted)}
+.chip.no::before{content:"✕";font-weight:700;color:#a8261d;margin-right:.1rem}
+/* walks: first four, then "Show all" */
+#wlist.hv-short .walk:nth-of-type(n+5){display:none}
+.hv-more{display:flex;justify-content:center;margin-top:1rem}
+/* host: a photo of the land beside the quote */
+.host.hv-photo{grid-template-columns:1.1fr 1fr;align-items:center}
+.host.hv-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+@media (max-width:760px){.host.hv-photo{grid-template-columns:1fr}}
+/* phone: menu button and a booking bar that waits until you've scrolled past the hero */
+.hv-menu{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f4f1e8;cursor:pointer;margin-left:auto;margin-right:.6rem}
+.hv-menu svg{width:22px;height:22px}
+@media (max-width:899px){
+  .hv-menu{display:inline-flex}
+  header.top .wrap{flex-wrap:wrap}
+  header.top nav.links.hv-open{display:flex!important;flex-direction:column;gap:0;width:100%;order:9;padding:.4rem 0 .8rem;font-size:1.05rem}
+  header.top nav.links.hv-open a{display:block!important;padding:.8rem .2rem;border-top:1px solid rgba(255,255,255,.12);opacity:1}
+  .mbar{transform:translateY(110%);transition:transform .25s ease}
+  body.hv-past-hero .mbar{transform:none}
+  body{padding-bottom:84px}
+}
+/* species cards: the photo is enough, the sticker only stands in where there's no photo */
+.sp-img:not(.none) .tn{display:none}
+/* phone header stays on one line */
+@media (max-width:899px){header.top .wrap{flex-wrap:nowrap;gap:.5rem}header.top .brand{font-size:1.05rem;min-width:0}header.top .wrap>.btn{padding:.55rem .85rem;font-size:.9rem;white-space:nowrap}.hv-menu{margin:0 0 0 auto;width:42px;height:42px;flex:none}
+  header.top.hv-navopen .wrap{flex-wrap:wrap}}
+@media (max-width:380px){header.top .brand svg{display:none}}
+/* ---- round 2 (15 Dec) ---- */
+/* richer, fewer colours: eucalypt sage and warm clay, sky only for planning sections */
+#stay,#species,#book{background:#f6f0e2}
+#sites,#wildlife,#eat{background:#d9e8c8}
+#dates,#know{background:#d3e6ee}
+#refuge,#faq{background:#f2d7a8}
+#explore{background:linear-gradient(180deg,#3b7d86 0%,#2f6d77 100%)}
+#host-sec{background:#e9b765;color:#1c2219}
+#host-sec .muted,#host-sec .eyebrow{color:#5a3b0c}
+.eyebrow{color:#8a520a;font-size:.78rem}
+/* desktop nav: six clear links, the rest are in the phone menu and the footer */
+@media (min-width:900px){nav.links a[href$="#explore"],nav.links a[href$="#ask"],nav.links a[href$="#know"],nav.links a[href="game/"]{display:none}
+  nav.links a[href$="#dates"]{display:inline}nav.links{gap:1.6rem;font-size:.98rem}}
+/* bigger section type on laptops */
+@media (min-width:1200px){h2{font-size:clamp(2.6rem,3.6vw,4.2rem)}}
+@media (min-width:1200px) and (max-height:960px){.hero h1{font-size:clamp(3rem,5vw,5rem)}.hero{min-height:0}.hero .wrap{padding-block:2.2rem 1.2rem}}
+/* species: highlights first; the full list opens on a button */
+.hv-collapsed{display:none!important}
+.hv-browse{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin-top:1.6rem;text-align:center}
+.hv-browse .btn{font-size:1.05rem;padding:.95rem 1.6rem}
+.sp-card .sp-credit{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sp-img.none{background:linear-gradient(135deg,#e3ecd8,#d3e6ee)!important}
+.sp-img.none .tn{opacity:.45;filter:grayscale(.6);transform:scale(.7)}
+/* wildlife videos: poster and one play button, controls once playing */
+.vid{position:relative}
+.hv-play{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,253,247,.92);box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center}
+.hv-play svg{width:24px;height:24px;margin-left:4px;fill:#2f5a3c}
+/* nearby: six to start, "Show all" opens the rest */
+
+/* phone: booking bar never sits on text, and no strip under the footer */
+@media (max-width:899px){body{padding-bottom:0}footer{padding-bottom:calc(3rem + 84px)}}
+/* seasons: names at display size */
+#know h3{font-size:1.3rem}
+/* ---- round 3 (15 Dec) ---- */
+/* one calm rhythm: cream and sage take turns, deep eucalypt for the two feature bands, sand once for seasons */
+#stay,#sites,#refuge,#ask,section[aria-label="Photos"],#nearby,#eat,#faq{background:#f6f0e2}
+#walks,#dates,#wildlife,#species,#know,#book{background:#e1ebd5}
+section[aria-labelledby="seasonsH"]{background:#efdfbf}
+#explore,#host-sec{background:linear-gradient(180deg,#1f4334 0%,#28563f 100%);color:#f3f1e7}
+#explore .muted,#host-sec .muted{color:#d3dccd}
+#explore .eyebrow,#host-sec .eyebrow{color:#e9b457!important}
+#host-sec blockquote{color:#fbf7ec}
+/* 3D block: a real photo of the land until you start it, and a quieter game line */
+#m3d .poster.hv-real{object-position:center 40%}
+#m3d::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,rgba(10,24,16,.55) 0%,rgba(10,24,16,0) 45%)}
+#m3d.hv-live::after{display:none}
+.m3d-facts b{color:#f0c46a}.m3d-facts span{color:#cbd6c8}.m3d-note{color:#aab8a8}
+#explore .game-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:.9rem 1.1rem}
+#explore .game-card b{font-size:1rem}#explore .game-card span{font-size:.9rem;color:#cbd6c8;opacity:1}
+#explore .game-card .btn{background:transparent;border:1px solid rgba(255,255,255,.45);color:#f3f1e7;box-shadow:none}
+/* intro line reads as the page's voice */
+#stay .intro .big{font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.12;max-width:18ch;color:#24493a}
+/* stats: plain labels, not code type */
+.facts small{font:500 .9rem/1.3 var(--f-body);letter-spacing:0;text-transform:none;opacity:.88}
+.facts b{font-size:clamp(1.9rem,2.6vw,2.4rem)}
+/* phone hero: stronger shade so the headline always reads */
+@media (max-width:700px){.hero .shade{background:linear-gradient(180deg,rgba(8,16,12,.35) 0%,rgba(8,16,12,.55) 40%,rgba(8,16,12,.82) 100%)}}
+/* species highlights: bigger cards, 3 across on laptops and 4 on wide screens */
+@media (min-width:900px){.hl-row{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1400px){.hl-row{grid-template-columns:repeat(4,1fr)}}
+.hl-row .sp-card b,.hl-row .sp-card h3,.hl-row .sp-card strong{font-size:1.05rem}
+.hl-row .sp-body p,.hl-row .sp-body i{font-size:.9rem}
+/* wildlife on phones: swipe through, not a mile of cards */
+@media (max-width:600px){
+  .fauna{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;gap:.9rem;padding-bottom:.6rem;margin-right:-20px;padding-right:20px;scrollbar-width:none}
+  .fauna::-webkit-scrollbar{display:none}
+  .fauna>article{scroll-snap-align:start}
+  .hv-swipe{font:500 .85rem/1 var(--f-body);color:var(--muted);margin:.2rem 0 .8rem}
+}
+@media (min-width:601px){.hv-swipe{display:none}}
+/* photo credits fold away */
+details.hv-credits{margin-top:1.4rem;font-size:.85rem;color:var(--muted)}
+details.hv-credits summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:inline-flex;align-items:center;gap:.4rem}
+details.hv-credits .credits{margin-top:.8rem}
+/* full-width land photos between chapters */
+.hv-divider{height:clamp(220px,34vw,460px);background-size:cover;background-position:center 55%;background-repeat:no-repeat}
+/* seasons: each season has its own colour */
+.seasons article{background:#fffdf7;border-radius:16px;padding:1.3rem 1.2rem;border-top:5px solid #e9b457;box-shadow:0 1px 2px rgba(30,40,25,.06),0 8px 24px rgba(30,40,25,.07)}
+.seasons article:nth-child(2){border-top-color:#c4672a}
+.seasons article:nth-child(3){border-top-color:#5f8fa8}
+.seasons article:nth-child(4){border-top-color:#6fa34a}
+.seasons .m{font:600 .82rem/1 var(--f-body);letter-spacing:.02em;color:#7a4a0c}
+/* forms: softer, larger controls */
+#book input,#book select,#book textarea,#quick input,#quick select{border-radius:12px;border:1px solid #c9ccb6;background:#fffdf7;min-height:46px;padding:.6rem .8rem;font-size:1rem}
+#book input:focus,#book select:focus,#book textarea:focus{outline:3px solid rgba(181,118,29,.35);outline-offset:1px;border-color:#b5761d}
+/* ---- round 4 (15 Dec) ---- */
+/* wider on big screens, so cards get room */
+@media (min-width:1500px){:root,:root[data-theme="light"]{--wrap:88rem}}
+/* reading sizes: nothing important under 15px */
+.walk p{font-size:1rem}
+.wstats b{font-size:1.05rem}.wstats span,.wstats small{font-size:.8rem}
+.sp-body b{font-size:1.02rem}.sp-body i{font-size:.88rem}.sp-body p{font-size:.9rem}.sp-meta{font-size:.78rem}
+.venues b{font-size:1.05rem}.venues p{font-size:.95rem}
+dl.record dd{font-size:1.02rem}
+.day small,.day span{font-size:.72rem}
+#stay p,#refuge p,#wildlife p,#know p{font-size:max(1rem,1em)}
+/* hero: headline and stats both fit on the first screen; text always readable */
+@media (min-width:700px){.hero{min-height:min(48rem,calc(100svh - 64px - 6.2rem))}
+  .hero .shade{background:linear-gradient(100deg,rgba(8,16,12,.84) 0%,rgba(8,16,12,.6) 42%,rgba(8,16,12,.12) 72%),linear-gradient(0deg,rgba(8,16,12,.6) 0%,rgba(8,16,12,0) 40%)}}
+.hero .lede{font-weight:500;opacity:1;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+/* the hero date bar matches the brand */
+form.quick{border-radius:20px;padding:.5rem;background:#fffdf7}
+form.quick input,form.quick select{border:0!important;background:transparent!important;font:600 1.05rem/1.2 var(--f-body)!important;color:#1c2219;padding:.25rem 0!important;min-height:0}
+form.quick label{font:600 .74rem/1.1 var(--f-mono);color:#6b5a3a}
+form.quick .btn{border-radius:14px;padding-inline:1.6rem;font-size:1.02rem}
+.hv-note{margin-top:.7rem;font-size:.95rem;color:#f4f1e8;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.hv-note b{color:#e9b457}
+@media (max-width:699px){form.quick label + label{border-left:0}form.quick input,form.quick select{border:1px solid #d9d4c4!important;border-radius:10px;padding:.55rem .7rem!important;background:#fff!important}}
+/* booking form: tick boxes sit beside their words */
+#book .check input{min-height:0;width:1.25rem!important;height:1.25rem;padding:0;margin-top:.15rem;flex:none}
+#book .check{align-items:flex-start!important}
+/* order after the booking move: dates sage, book cream */
+#book{background:#f6f0e2}
+/* nearby: smaller chart on a soft sage card */
+.nmap{background:#eef3e6;border-color:#d6dfc8}
+.nmap svg{max-width:28rem}
+/* phone: species highlights swipe sideways, wide cards so names don't break */
+@media (max-width:600px){.hl-row{grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:64%!important;overflow-x:auto!important}}
+/* ---- split (15 Dec): species and nearby guide on their own pages ---- */
+html:not([data-page]) #species,html:not([data-page]) #eat{display:none!important}
+html[data-page] #species>.wrap>.head,html[data-page] #eat>.wrap>.head{display:none}
+html[data-page] .mbar{display:none!important}
+html[data-page] #species,html[data-page] #eat{background:#f6f0e2}
+html[data-page] #nearby{background:#e1ebd5}
+.hv-pagehead{position:relative;color:#f4f1e8;background:#24493a center 55%/cover no-repeat;isolation:isolate}
+.hv-pagehead::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(8,16,12,.82) 0%,rgba(8,16,12,.5) 55%,rgba(8,16,12,.15) 100%)}
+.hv-pagehead .wrap{padding-block:clamp(3rem,8vw,6.5rem) clamp(2.4rem,5vw,4rem)}
+.hv-pagehead .hv-back{display:inline-flex;gap:.4rem;align-items:center;color:#f4f1e8;font-weight:600;text-decoration:none;margin-bottom:1.6rem;opacity:.9}
+.hv-pagehead .hv-back:hover{opacity:1;text-decoration:underline}
+.hv-pagehead .eyebrow{color:#e9b457!important}
+.hv-pagehead h1{font:400 clamp(2.5rem,5.6vw,5rem)/1.04 var(--f-display);max-width:16ch;margin:.6rem 0 1rem}
+.hv-pagehead p.lede{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:44ch;font-weight:500}
+/* homepage teasers for the two new pages */
+.hv-teaser .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hv-teaser .pics{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.hv-teaser .pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;box-shadow:0 1px 2px rgba(30,40,25,.06),0 8px 24px rgba(30,40,25,.1)}
+.hv-teaser .hv-tlist{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 1.5rem;padding:0;list-style:none}
+.hv-teaser .hv-tlist li{background:#fffdf7;border:1px solid var(--line);border-radius:999px;padding:.45rem .85rem;font-size:.92rem;font-weight:600}
+.hv-teaser .btn{font-size:1.05rem;padding:.95rem 1.5rem}
+#hvSpeciesTeaser{background:#e1ebd5}
+#hvEatTeaser{background:#f6f0e2}
+@media (max-width:820px){.hv-teaser .wrap{grid-template-columns:1fr}}
+/* fixes from round 4 checks */
+.seasons{gap:.9rem;border-top:0}
+.seasons article,.seasons article + article,.seasons article:nth-child(3){padding:1.3rem 1.2rem!important;border-left:0!important;border-bottom:0}
+@media (max-width:1199px){.wstats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.wstats b{white-space:nowrap}
+dl.record dt,.wstats span,.wstats small,.sp-meta,.walk .grade{font-size:max(.75rem,12px)}
+/* ---- split round 2 (15 Dec) ---- */
+/* homepage: species invitation inside the wildlife section */
+.hv-spmore{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;margin-top:2rem;padding:1.5rem 1.6rem;border-radius:18px;background:#fffdf7;box-shadow:0 1px 2px rgba(30,40,25,.06),0 8px 24px rgba(30,40,25,.07)}
+.hv-spmore>div{flex:1 1 22rem}.hv-spmore h3{font:400 clamp(1.5rem,2.4vw,2rem)/1.15 var(--f-display);margin:0 0 .4rem}
+.hv-spmore .btn{font-size:1.05rem;padding:.95rem 1.5rem}
+#hvEatTeaser .wrap{grid-template-columns:1fr;max-width:var(--wrap)}
+#hvEatTeaser .pics{display:none}
+#hvEatTeaser .head{display:grid;grid-template-columns:1.2fr 1fr;gap:.6rem 3rem;align-items:end}
+#hvEatTeaser .head>.eyebrow,#hvEatTeaser .head>h2{grid-column:1}
+#hvEatTeaser .head>.muted{grid-column:1}
+#hvEatTeaser .head>.hv-tlist{grid-column:2;grid-row:2/4;margin:0;align-self:center}
+#hvEatTeaser .head>.btn{grid-column:2;justify-self:start}
+@media (max-width:820px){#hvEatTeaser .head{display:block}#hvEatTeaser .head>.btn{margin-top:.4rem}}
+/* species page: real photos only, quiet tile where there's none */
+.sp-img.none{background:linear-gradient(135deg,#e1ebd5,#d3e6ee)!important}
+.sp-img.none .tn,.sp-img.none svg,.sp-img.none>*{display:none!important}
+.sp-card .sp-credit{white-space:normal;overflow:visible;text-overflow:clip;font-size:.74rem;line-height:1.35}
+.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (min-width:700px){.sp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.sp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1400px){.sp-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:480px){.sp-grid{grid-template-columns:1fr}}
+.sp-card{display:flex;flex-direction:column}.sp-body{flex:1;align-content:start}
+.vids-h,.hl-h{font:400 clamp(1.6rem,2.6vw,2.3rem)/1.15 var(--f-display)!important;margin:2.2rem 0 .8rem!important}
+html[data-page] #species>.wrap,html[data-page] #eat>.wrap{padding-top:2.5rem}
+/* sub-page heroes: shorter and lighter */
+.hv-pagehead .wrap{padding-block:clamp(2.2rem,5vw,4rem) clamp(2rem,4vw,3rem)}
+.hv-pagehead::before{background:linear-gradient(100deg,rgba(8,16,12,.72) 0%,rgba(8,16,12,.35) 50%,rgba(8,16,12,0) 80%)}
+.hv-pagehead .hv-back{margin-bottom:1rem}
+/* nearby guide: compact map, cards with room */
+.nmap{max-width:44rem;margin-inline:auto}
+.nmap svg{max-width:26rem}
+.venues .ic{display:block;width:.6rem;height:.6rem;border-radius:50%;background:#b5761d;margin-top:.5rem;font-size:0;overflow:hidden}
+.venues li{grid-template-columns:.6rem 1fr auto!important;background:#fffdf7;border:1px solid var(--line)!important;border-radius:14px;padding:1rem 1.1rem!important;box-shadow:0 1px 2px rgba(30,40,25,.05)}
+.venues{gap:.8rem!important}
+/* phone: stats 3 + 2, bigger drive labels */
+@media (max-width:699px){.facts .wrap{grid-template-columns:repeat(6,1fr)!important}.facts .wrap>div{grid-column:span 2!important}.facts .wrap>div:nth-child(n+4){grid-column:span 3!important}.facts b{font-size:1.7rem}
+  .drive svg text{font-size:15px}.drive svg .lbl{font-size:17px}}
+.venues{border-top:0!important;row-gap:.8rem}

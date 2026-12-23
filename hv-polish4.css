@@ -1,0 +1,10 @@
+/* round 7: nearby left column compact (search, map, chips stacked at the top); extra height goes to an empty last row */
+@media(min-width:1000px){
+ html[data-page="nearby"] #eat>.wrap{grid-template-rows:auto auto auto 1fr}
+ html[data-page="nearby"] #eat>.wrap>#venues{grid-row:1 / span 4}
+ html[data-page="nearby"] #eat>.wrap>.guide-more{grid-row:5}
+ html[data-page="nearby"] #eat>.wrap>.nmap{position:sticky;top:76px;grid-row:2}
+}
+/* wildlife clips: always fill whole rows (6 clips = 3x2 or 6x1, never 4+2) */
+@media(min-width:1000px){html[data-page="wildlife"] .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1400px){html[data-page="wildlife"] .vids{grid-template-columns:repeat(6,minmax(0,1fr))}}
