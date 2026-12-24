@@ -27,14 +27,17 @@ if(page&&P[page]){
    if(secs.length<2)return;
    var bar=document.createElement('nav');bar.className='hv-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','On this page');
    var btns=[];
+   /* the bar is sticky, so its on-screen place is no guide once it has stuck: measure where it sits in the page */
+   function rest(){var p=bar.style.position;bar.style.position='static';var y=bar.getBoundingClientRect().top+scrollY;bar.style.position=p;var h=document.querySelector('header.top');return Math.max(0,y-(h?h.offsetHeight:64))}
    function show(i,scroll){secs.forEach(function(s,j){s.classList.toggle('hv-tabhide',j!==i)});btns.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});var on=btns[i];if(on&&bar.scrollWidth>bar.clientWidth)requestAnimationFrame(function(){var r=on.getBoundingClientRect(),c=bar.getBoundingClientRect();bar.scrollLeft+=r.left-c.left-(c.width-r.width)/2});
-    if(scroll){var y=bar.getBoundingClientRect().top+scrollY-70;if(scrollY>y)scrollTo({top:y})}}
+    if(scroll){var up=function(){var y=rest();if(scrollY>y)scrollTo({top:y,behavior:'instant'})};up();requestAnimationFrame(function(){requestAnimationFrame(up)})}}
    secs.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=names[ids.indexOf(s.id)]||s.id;b.addEventListener('click',function(){show(i,true);history.replaceState(null,'','#'+s.id)});btns.push(b);bar.appendChild(b)});
-   secs[0].parentNode.insertBefore(bar,secs[0]);
+   /* the tabs go above whichever part comes first in the page, which is not always the first tab */
+   var top1=secs.reduce(function(a,b){return a.compareDocumentPosition(b)&2?b:a});top1.parentNode.insertBefore(bar,top1);
    window.HV_SHOWTAB=function(id){var i=secs.findIndex(function(s){return s.id===id||s.contains(document.getElementById(id))});if(i>=0)show(i,false);return i>=0};
    var start=location.hash.slice(1);if(!(start&&window.HV_SHOWTAB(start)))show(0,false);
    /* arriving on a link such as walks.html#explore: land on the tabs (or the exact spot), not where the longer page used to be */
-   if(start&&document.getElementById(start)){var moved=false,tgt=document.getElementById(start),land=function(){if(moved)return;var e=secs.indexOf(tgt)>=0?bar:tgt;scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-70),behavior:'instant'})};
+   if(start&&document.getElementById(start)){var moved=false,tgt=document.getElementById(start),land=function(){if(moved)return;scrollTo({top:secs.indexOf(tgt)>=0?rest():Math.max(0,tgt.getBoundingClientRect().top+scrollY-140),behavior:'instant'})};
     ['wheel','touchstart','keydown','pointerdown'].forEach(function(v){addEventListener(v,function(){moved=true},{once:true,passive:true})});
     land();[80,300,700,1300].forEach(function(t){setTimeout(land,t)})}
    window.addEventListener('hashchange',function(){window.HV_SHOWTAB(location.hash.slice(1))});
