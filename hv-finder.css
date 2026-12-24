@@ -1,0 +1,44 @@
+/* side filter on the animals page */
+.fd{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:auto 1fr;gap:1.1rem 2rem;align-items:start;margin-bottom:3.2rem}
+.fd-bar{grid-column:2;display:flex;gap:.6rem}
+.fd-bar .sp-search{flex:1;min-width:0;margin:0}
+.fd-side{grid-column:1;grid-row:1 / span 2;position:sticky;top:146px;max-height:calc(100vh - 160px);overflow-y:auto;background:#fbfaf6;border:1px solid #d3d2c9;border-radius:16px;padding:1rem}
+.fd-main{grid-column:2;min-width:0}
+.fd-side h3,.fd-side legend,.fd-month b{display:block;padding:0;margin:0 0 .4rem;font:600 16px/1.2 var(--f-body);color:#1c2a22;letter-spacing:0}
+.fd-side fieldset{border:0;padding:0;margin:1rem 0 0;min-width:0}
+.fd-types button{display:flex;justify-content:space-between;align-items:center;gap:.5rem;width:100%;min-height:40px;padding:.3rem .65rem;border:0;border-radius:10px;background:none;color:#1c2a22;font:500 16px/1.15 var(--f-body);text-align:left;cursor:pointer}
+.fd-types button:hover{background:#e7e6df}
+.fd-side small{font:500 14px/1 var(--f-mono);color:#7a5410}
+.fd-types button[aria-pressed="true"]{background:#2c4a34;color:#f2f1ec}
+.fd-types button[aria-pressed="true"] small{color:#f0c46a}
+.fd-types button:disabled{color:#6d7068;cursor:default;background:none}
+.fd-types button:disabled small{color:#6d7068}
+.fd-side fieldset label{display:flex;align-items:center;gap:.55rem;min-height:40px;padding:0 .65rem 0 .3rem;font:500 16px/1.2 var(--f-body);color:#1c2a22;cursor:pointer}
+.fd-side fieldset label span{flex:1}
+.fd-side input{flex:none;width:18px;height:18px;margin:0;accent-color:#2c4a34}
+.fd-month{display:block;margin-top:1rem}
+.fd-month select{width:100%;min-height:44px;padding:0 .6rem;border:1px solid #8b8d83;border-radius:10px;background:#fff;color:#1c2a22;font:500 16px/1.2 var(--f-body)}
+.fd-note{margin:.5rem 0 0;font:400 14px/1.4 var(--f-body);color:#55584f}
+.fd-side .btn{width:100%;justify-content:center;margin-top:1rem}
+.fd-side .fd-go,.fd-open{display:none}
+.fd-h{margin:0;font:400 clamp(1.8rem,2.8vw,2.4rem)/1.12 var(--f-display);color:#1c2a22;overflow-wrap:anywhere}
+.fd-count{margin:.2rem 0 1rem;font:500 16px/1.4 var(--f-body);color:#55584f}
+.fd-none{font:400 17px/1.5 var(--f-body)}
+.fd-none .btn{margin-left:.6rem}
+.fd-main .sp-more{margin-top:1.4rem}
+.fd [hidden],.sp-tools[hidden]{display:none!important}
+.fd :is(button,input,select):focus-visible{outline:3px solid #c08a28;outline-offset:2px}
+@media(min-width:900px){html body .fd .sp-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:1280px){html body .fd .sp-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:899px){
+ .fd{display:block}
+ .fd-open{display:inline-flex;align-items:center;justify-content:center;min-width:92px;min-height:48px}
+ .fd-side{display:none;position:static;max-height:none;margin-top:.8rem}
+ .fd-side.is-open{display:block}
+ .fd-types{display:grid;grid-template-columns:1fr 1fr;gap:.25rem}
+ .fd-types button,.fd-side fieldset label{min-height:44px}
+ .fd-side small{font-size:16px}
+ .fd-note{font-size:16px}
+ .fd-side .fd-go{display:flex}
+ .fd-main{margin-top:1.2rem}
+}
