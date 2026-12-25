@@ -108,4 +108,41 @@ ready(function(){
  }
  /* sample-photo tags removed 23 Dec: real species photos with credits, not placeholders */
 });
+/* 25 Dec: booking form limits, all from rules already on the site: no past dates, 1 to 7 nights, up to 6 people a site, 0 to 20 firewood packs */
+ready(function(){
+ var f=document.getElementById('bookForm');if(!f)return;
+ var $=function(i){return document.getElementById(i)},a=$('arrive'),d=$('depart'),ad=$('adults'),k=$('kids'),w=$('wood');
+ if(!a||!d||!ad||!k||!w||!$('sTotal'))return;
+ var note=function(par,before){var p=document.createElement('p');p.className='hv-limit';p.setAttribute('role','status');p.hidden=true;par.insertBefore(p,before);return p};
+ var sum=f.parentNode.querySelector('aside.summary'),n1=note(sum,sum.querySelector('.row')),cal=document.querySelector('.calbar'),n2=cal?note(cal.parentNode,cal):null;
+ var iso=function(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+ var day=function(v){return /^\d{4}-\d\d-\d\d$/.test(v)?new Date(v+'T12:00:00'):null};
+ var whole=function(x){return x.value.trim()!==''&&/^\d+$/.test(x.value.trim())?+x.value:NaN};
+ var nice=function(x){return x.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+ var busy=false;
+ function check(){
+  if(busy)return;
+  busy=true;try{w.dispatchEvent(new Event('change',{bubbles:false}))}finally{busy=false}
+  [a,d,ad,k,w].forEach(function(x){x.setCustomValidity('')});
+  var s=day(a.value),e=day(d.value),n=s&&e?Math.round((e-s)/864e5):0,A=whole(ad),K=k.value.trim()===''?0:whole(k),W=w.value.trim()===''?0:whole(w),bad='',date=false;
+  var fail=function(x,t,isDate){x.setCustomValidity(t);if(!bad){bad=t;date=!!isDate}};
+  if(s&&a.value<iso(new Date()))fail(a,'That arrival date has already passed. Please pick today or later.',true);
+  if(s&&e&&n<1)fail(d,'Your leave date needs to be after your arrive date.',true);
+  if(n>7)fail(d,'Stays are 1 to 7 nights. Please pick an earlier leave date.',true);
+  if(!(A>=1))fail(ad,'Please put in at least 1 adult.');
+  else if(!(K>=0))fail(k,'Please put in the number of children, or 0.');
+  else if(A+K>6)fail(A>6?ad:k,'Each site takes up to 6 people, adults and children together.');
+  if(!(W>=0&&W<=20))fail(w,'You can add 0 to 20 firewood packs.');
+  if(bad){
+   $('sNights').textContent='No price yet';$('sSite').textContent='–';$('sWood').textContent='–';$('sTotal').textContent='–';$('estimate').value='';
+   if(date)$('sDates').textContent='Check your dates';
+  }
+  if(!date&&s&&e&&n>0)$('sDates').textContent=nice(s)+' to '+nice(e);
+  n1.textContent=bad;n1.hidden=!bad;
+  if(n2){n2.textContent=date?bad:'';n2.hidden=!date}
+ }
+ ['input','change','click'].forEach(function(t){document.addEventListener(t,function(){if(!busy)setTimeout(check,0)})});
+ window.addEventListener('load',function(){setTimeout(check,400)});
+ check();
+});
 })();
