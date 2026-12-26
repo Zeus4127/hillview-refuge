@@ -146,3 +146,29 @@ ready(function(){
  check();
 });
 })();
+/* walks map: readable labels, the tapped walk in view, and a photo of its own for each walk */
+(function(){
+ var svg=document.getElementById('wmapSvg'),list=document.getElementById('wlist');if(!svg||!list)return;
+ function fit(){var r=svg.getBoundingClientRect();if(!r.width)return;var s=Math.min(r.width/620,r.height/1170);svg.style.setProperty('--wk',Math.max(1,.86/s).toFixed(3))}
+ if('ResizeObserver' in window)new ResizeObserver(fit).observe(svg);else addEventListener('resize',fit);fit();
+ list.addEventListener('click',function(e){
+  if(!e.target.closest('.walk')||innerWidth<861)return;
+  setTimeout(function(){var r=svg.getBoundingClientRect(),by=r.top<136?r.top-144:Math.max(0,r.bottom+12-innerHeight);if(by)scrollBy({top:by,behavior:'smooth'})},60);
+ });
+ function photo(){[].forEach.call(list.querySelectorAll('.walk'),function(w){
+  var h=w.querySelector('h3,h4,b'),i=w.querySelector('img');
+  if(!i||!h||h.textContent.indexOf('Gate to Camp')<0||i.src.indexOf('land-9')<0)return;
+  i.removeAttribute('srcset');i.src='photos/land-25.jpg';
+ })}
+ photo();new MutationObserver(photo).observe(list,{childList:true});
+})();
+/* the photo across the top of the wildlife page: who took it */
+(function(){
+ function go(){
+  var h=document.querySelector('html[data-page="wildlife"] .hv-pagehead');if(!h||h.querySelector('.hv-headcred'))return;
+  var p=document.createElement('p');p.className='hv-headcred';
+  p.innerHTML='Photo: <a href="https://commons.wikimedia.org/wiki/File:Eastern_Grey_kangaroo,_Majura_Nature_Reserve_ACT_02.jpg" target="_blank" rel="noopener">Thennicke</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped';
+  h.appendChild(p);
+ }
+ go();document.addEventListener('DOMContentLoaded',go);addEventListener('load',go);
+})();

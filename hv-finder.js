@@ -53,19 +53,19 @@ function apply(){
  go.textContent='Show '+num(list.length)+' species';go.disabled=!list.length;
  none.hidden=!!list.length;$('fdNote').hidden=st.month<0;
  clear.hidden=!(w||st.here||st.rare||st.month>=0)}
-function reset(){st={type:'all',here:false,rare:false,month:-1};q.value='';rare.checked=false;month.value='-1';side.querySelector('[name=fdWhere]').checked=true;apply()}
+function reset(){st={type:'all',here:false,rare:false,month:-1};q.value='';had='';was='all';rare.checked=false;month.value='-1';side.querySelector('[name=fdWhere]').checked=true;apply()}
 function panel(show){side.classList.toggle('is-open',show);open.setAttribute('aria-expanded',show?'true':'false');open.textContent=show?'Close':'Filter'}
 /* bring the top of the results back into view if the reader has scrolled past it */
 function toTop(e){var tabs=document.querySelector('.hv-tabs'),edge=tabs?tabs.getBoundingClientRect().height+72:140,y=e.getBoundingClientRect().top;if(y<edge)scrollTo({top:Math.max(0,y+scrollY-edge-12),behavior:'instant'})}
 
-types.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.type=b.dataset.g;apply();if(!side.classList.contains('is-open'))toTop(box)});
+types.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.type=was=b.dataset.g;apply();if(!side.classList.contains('is-open'))toTop(box)});
 side.addEventListener('change',function(e){if(e.target.name==='fdWhere')st.here=!!e.target.value;else if(e.target===rare)st.rare=rare.checked;else if(e.target===month)st.month=+month.value;else return;apply();if(!side.classList.contains('is-open'))toTop(box)});
 clear.addEventListener('click',reset);none.querySelector('button').addEventListener('click',reset);
 open.addEventListener('click',function(){panel(!side.classList.contains('is-open'))});
 go.addEventListener('click',function(){panel(false);var tabs=document.querySelector('.hv-tabs');scrollTo({top:Math.max(0,head.getBoundingClientRect().top+scrollY-(tabs?tabs.getBoundingClientRect().height:0)-84),behavior:'instant'})});
 /* a name search looks through every type, whichever one was showing */
-var had='',t;
-document.addEventListener('input',function(e){if(e.target!==q||!S)return;e.stopPropagation();clearTimeout(t);t=setTimeout(function(){var w=words();if(w&&!had)st.type='all';had=w;apply()},180)},true);
+var had='',was='all',t;
+document.addEventListener('input',function(e){if(e.target!==q||!S)return;e.stopPropagation();clearTimeout(t);t=setTimeout(function(){var w=words();if(w&&!had){was=st.type;st.type='all'}else if(!w&&had&&st.type==='all')st.type=was;had=w;apply()},180)},true);
 
 function start(){S=window.HV_SPECIES;ALL=S.rows;
  ['all'].concat(S.groups).forEach(function(g){var b=el('button');b.type='button';b.dataset.g=g;b.appendChild(el('span')).textContent=g==='all'?'All':(NAMES[g]||g);b.appendChild(el('small'));types.appendChild(b)});
