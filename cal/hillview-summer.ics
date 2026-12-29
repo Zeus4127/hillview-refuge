@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hill View Mountains//4-Season Planner//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hv-summer-granite-belt@hillviewrefuge.au
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271214
+SUMMARY:Hill View Mountains — Summer 976 m Altitude Escape Reminder
+LOCATION:Nundubbermere\, QLD 4380 (19 km from Stanthorpe)
+DESCRIPTION:Granite Belt summer reminder: high-country 976 m cool nights ab
+ ove coastal humidity and shady granite trails. Self-contained vans only\; 
+ strictly no pets. Bookings are currently closed — check the website for 
+ opening dates.
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P7D
+DESCRIPTION:Summer Granite Belt check-in: check Hill View Mountains for boo
+ king status (self-contained only\, no pets).
+END:VALARM
+END:VEVENT
+END:VCALENDAR

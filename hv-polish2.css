@@ -1,0 +1,25 @@
+/* round 1 upgrades: calmer species cards, tighter sub-pages, closing band */
+.sp-card .sp-months,.sp-card>.sp-body>.sp-credit{display:none}
+.sp-card:has(details[open]) .sp-months{display:flex}
+.sp-card:has(details[open]) .sp-body>.sp-credit{display:block}
+.sp-card .sp-meta{font-family:inherit;font-size:.85rem;letter-spacing:0;color:#5b5a4b}
+.sp-img:not([style*="background-image"]):not([data-bg]){display:none}
+.sp-card:not(:has(.sp-img[style*="background-image"],.sp-img[data-bg])){border-left:5px solid #3f7a4e}
+.sp-card .sp-info summary{font-size:.95rem}
+@media(min-width:1200px){.sp-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+html[data-page] #species,html[data-page] #nearby{padding-top:clamp(1.5rem,3vw,2.5rem)!important}
+.vids-h{margin-top:.5rem}
+.vids-h::before{content:"Short clips";display:block;font:500 .75rem/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9a6a1c;margin-bottom:.7rem}
+@media(max-width:700px){
+ .hv-pagehead::before{background:linear-gradient(180deg,rgba(8,16,12,.78),rgba(8,16,12,.7))!important}
+ .hv-pagehead .eyebrow{display:block;margin-top:.4rem}
+ .hv-pagehead .wrap{padding-block:2.2rem 1.8rem!important}
+}
+.hv-closing{background:#24493a;color:#f4f1e8;text-align:center;padding:clamp(2.5rem,6vw,4.5rem) 1.2rem}
+.hv-closing h2{font:400 clamp(1.8rem,4vw,3rem)/1.1 var(--f-display);margin:0 0 .6rem}
+.hv-closing p{margin:0 0 1.4rem;opacity:.9}
+.hv-closing .row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.hv-closing a{display:inline-flex;align-items:center;min-height:48px;padding:0 1.5rem;border-radius:999px;font-weight:700;text-decoration:none}
+.hv-closing a.go{background:#c58a24;color:#1d1608}
+.hv-closing a.back{border:1.5px solid #f4f1e8;color:#f4f1e8}
+.hv-badge3d{position:absolute;top:14px;left:14px;background:#c58a24;color:#1d1608;font:600 .8rem "IBM Plex Mono",monospace;letter-spacing:.1em;padding:.35rem .7rem;border-radius:999px;z-index:3}

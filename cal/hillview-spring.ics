@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hill View Mountains//4-Season Planner//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hv-spring-granite-belt@hillviewrefuge.au
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271012
+SUMMARY:Hill View Mountains — Spring Wildflowers & Birding Reminder
+LOCATION:Nundubbermere\, QLD 4380 (19 km from Stanthorpe)
+DESCRIPTION:Granite Belt spring reminder: granite wildflowers\, native orch
+ ids and peak birding across 2\,184 recorded species. Self-contained vans o
+ nly\; strictly no pets. Bookings are currently closed — check the websit
+ e for opening dates.
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P7D
+DESCRIPTION:Spring Granite Belt check-in: check Hill View Mountains for boo
+ king status (self-contained only\, no pets).
+END:VALARM
+END:VEVENT
+END:VCALENDAR

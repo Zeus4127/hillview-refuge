@@ -1,0 +1,119 @@
+/* round 7: nearby left column compact (search, map, chips stacked at the top); extra height goes to an empty last row */
+@media(min-width:1000px){
+ html[data-page="nearby"] #eat>.wrap{grid-template-rows:auto auto auto 1fr}
+ html[data-page="nearby"] #eat>.wrap>#venues{grid-row:1 / span 4}
+ html[data-page="nearby"] #eat>.wrap>.guide-more{grid-row:5}
+ html[data-page="nearby"] #eat>.wrap>.nmap{position:sticky;top:76px;grid-row:2}
+}
+/* wildlife clips: always fill whole rows (6 clips = 3x2 or 6x1, never 4+2) */
+@media(min-width:1000px){html[data-page="wildlife"] .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1400px){html[data-page="wildlife"] .vids{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+
+/* Wave 5 — Self-Contained Caravan & Rig Fit Quick-Check + Granite Belt Drive Guide + 3D Showcase
+   Sunlit Granite Belt palette only (cream/stone/eucalypt/ochre/terracotta — ZERO pink/purple hexes).
+   >=48px touch targets & >=16px readable mobile copy across 390 / 800 / 1366px. */
+.hv-qc{padding:clamp(2rem,4vw,3.2rem) 0;background:#f8f5ef;color:#1f2a1c;scroll-margin-top:84px}
+.hv-qc *,.hv-qc *::before,.hv-qc *::after,.hv-3d *,.hv-3d *::before,.hv-3d *::after{box-sizing:border-box}
+.hv-qc-card{background:#fff;border:1px solid #dfd7c7;border-radius:20px;padding:clamp(1.25rem,3vw,2.2rem);box-shadow:0 12px 30px rgba(31,42,28,.07);max-width:100%}
+.hv-qc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.25rem}
+.hv-qc-top>div{min-width:0;flex:1 1 20rem}
+.hv-qc-top h2{margin:.25rem 0 .45rem;color:#1f2a1c;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.18}
+.hv-qc-loc{margin:0;color:#4a5343;font-size:1rem;line-height:1.5}
+.hv-qc-pills{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.hv-qc-closed{display:inline-flex;align-items:center;padding:.5rem .95rem;border-radius:999px;background:#7a2510;color:#fff;font-weight:700;font-size:.9rem;line-height:1.25;letter-spacing:.01em}
+.hv-qc-nopet{display:inline-flex;align-items:center;padding:.5rem .95rem;border-radius:999px;background:#fef2e8;border:1px solid #d6a782;color:#6e270e;font-weight:700;font-size:.9rem;line-height:1.25}
+.hv-qc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.75rem;margin:0 0 1.25rem}
+.hv-qc-stats div{background:#f8f5ef;border:1px solid #e6dfd1;border-radius:12px;padding:.8rem .95rem}
+.hv-qc-stats dt{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:#5a6252;font-weight:700}
+.hv-qc-stats dd{margin:.25rem 0 0;font-size:1.02rem;font-weight:700;color:#1f2a1c}
+.hv-qc-check{border-top:1px solid #e6dfd1;padding-top:1.1rem;margin-bottom:1.2rem}
+.hv-qc-lbl{display:block;font-size:1rem;font-weight:700;color:#2f4529;margin-bottom:.65rem;line-height:1.35}
+.hv-qc-btns{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1rem}
+.hv-qc-btns button{border:1.5px solid #c9bfa9;background:#fff;color:#1f2a1c;border-radius:999px;padding:.55rem 1.05rem;font:600 1rem/1.2 inherit;cursor:pointer;min-height:48px;transition:background .18s,color .18s,border-color .18s}
+.hv-qc-btns button:hover{border-color:#2f4529}
+.hv-qc-btns button[aria-pressed="true"]{background:#2f4529;color:#fff;border-color:#2f4529}
+.hv-qc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-bottom:1rem}
+.hv-qc-field{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.hv-qc-field span{font-size:.92rem;font-weight:700;color:#3e5238;line-height:1.3}
+.hv-qc-select{width:100%;min-height:48px;padding:.55rem .85rem;border-radius:12px;border:1.5px solid #c9bfa9;background:#f8f5ef;color:#1f2a1c;font:500 1rem/1.3 inherit}
+.hv-qc-ans{padding:1rem 1.1rem;border-radius:14px;font-size:1rem;line-height:1.5}
+.hv-qc-ans.ok{background:#edf4ea;border:1.5px solid #bfd3b7;color:#1f2a1c}
+.hv-qc-ans.warn{background:#f9f3e4;border:1.5px solid #d8bd7d;color:#4f3406}
+.hv-qc-ans.no{background:#fef2e8;border:1.5px solid #d6a782;color:#5e1d0d}
+
+/* Stanthorpe / Granite Belt Wine-Trail & National Park Drive Guide */
+.hv-drive-box{border-top:1px solid #e6dfd1;padding-top:1.15rem;margin-bottom:1.15rem}
+.hv-drive-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-bottom:.75rem}
+.hv-drive-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+.hv-drive-tabs button{border:1.5px solid #24493a;background:#fff;color:#24493a;border-radius:999px;padding:.5rem 1.05rem;font:600 1rem/1.2 inherit;cursor:pointer;min-height:48px}
+.hv-drive-tabs button[aria-selected="true"]{background:#24493a;color:#f4f1e8}
+.hv-drive-note{margin:0 0 .65rem;font-size:1rem;line-height:1.48;color:#4a5343}
+.hv-drive-tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1rem}
+.hv-drive-tbl th,.hv-drive-tbl td{padding:.65rem .7rem;border-bottom:1px solid #e6dfd1;text-align:left;vertical-align:top}
+.hv-drive-tbl th{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:#5a6252;background:#f8f5ef}
+.hv-drive-tbl td:nth-child(2),.hv-drive-tbl td:nth-child(3){white-space:nowrap;font-weight:600;color:#2f4529}
+
+.hv-qc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid #e6dfd1;padding-top:1.1rem}
+.hv-qc-foot p{margin:0;max-width:44rem;font-size:1rem;line-height:1.48;color:#4a5343}
+.hv-qc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.hv-qc-acts .btn,.hv-3d-acts .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.hv-print-btn{background:#f8f5ef;color:#1f2a1c;border:1.5px solid #2f4529;padding:.65rem 1.15rem;border-radius:999px;font:600 1rem/1.2 inherit;cursor:pointer;min-height:48px}
+.hv-print-btn:hover{background:#edf4ea}
+
+.hv-3d{padding:clamp(2.2rem,4.5vw,3.5rem) 0;background:#f2ede2;color:#1f2a1c}
+.hv-3d-head{max-width:46rem;margin-bottom:1.5rem}
+.hv-3d-head h2{margin:.25rem 0 .45rem;font-size:clamp(1.5rem,2.8vw,2.15rem);line-height:1.18;color:#1f2a1c}
+.hv-3d-head p{margin:0;color:#4a5343;font-size:1rem;line-height:1.5}
+.hv-3d-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.25rem}
+.hv-3d-card{background:#fff;border:1px solid #dfd7c7;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 26px rgba(31,42,28,.07)}
+.hv-3d-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.hv-3d-body{padding:1.25rem 1.35rem 1.35rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.hv-3d-tag{align-self:flex-start;padding:.3rem .75rem;border-radius:999px;background:#edf4ea;color:#2f4529;font-size:.85rem;font-weight:700}
+.hv-3d-body h3{margin:0;font-size:1.3rem;line-height:1.25;color:#1f2a1c}
+.hv-3d-body p{margin:0;color:#4a5343;font-size:1rem;line-height:1.52}
+.hv-3d-acts{margin-top:auto;padding-top:.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.hv-3d-lnk{color:#7a2510;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:48px;display:inline-flex;align-items:center}
+html[data-page="stay"] .hv-qc,html[data-page="stay"] .hv-3d{background:transparent;padding:1.4rem 0 0}
+html[data-page="stay"] .hv-qc .wrap,html[data-page="stay"] .hv-3d .wrap{padding:0}
+
+/* Global Wave 5 tap-target (>=48px) & mobile readability (>=16px) polish */
+.hv-tabs button,.hv-sitelist button,#calGo,#bookForm button[type="submit"]{min-height:48px}
+#calGo{max-width:100%;white-space:normal;text-align:center;line-height:1.25}
+.hv-book-banner{font-size:1rem;line-height:1.48}
+.hv-book-banner p{font-size:1rem!important;line-height:1.48!important}
+@media(max-width:760px){
+ html,body{max-width:100%;overflow-x:clip}
+ .hv-qc-grid{grid-template-columns:1fr}
+ .hv-qc-stats{grid-template-columns:1fr 1fr}
+ .hv-qc-btns button,.hv-drive-tabs button,.hv-qc-acts .btn,.hv-qc-acts .hv-print-btn{width:100%;justify-content:center}
+ .hv-drive-tbl th:nth-child(2),.hv-drive-tbl td:nth-child(2){white-space:normal}
+ .hv-drive-tbl td,.hv-drive-tbl th{padding:.55rem .45rem;font-size:1rem}
+ .hv-qc-closed,.hv-qc-nopet{white-space:normal}
+ body,p,li,dd,label,input,select,textarea{font-size:max(16px,1rem)}
+}
+
+/* Printable Guest Info Sheet — hidden on screen (0 screen height impact), crisp 1-page A4 in @media print */
+.hv-print-sheet{display:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ html,body{background:#fff!important;color:#000!important;font-family:Georgia,"Times New Roman",serif!important;font-size:10.5pt!important;line-height:1.38!important;margin:0!important;padding:0!important}
+ body>*:not(.hv-print-sheet){display:none!important}
+ .hv-print-sheet{display:block!important;color:#000!important;background:#fff!important;padding:0!important;margin:0!important;max-width:none!important}
+ .hv-print-sheet section{padding:0!important;margin:0 0 10pt!important;background:transparent!important;border:0!important}
+ .hv-ps-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12pt;border-bottom:2pt solid #000;padding-bottom:7pt;margin-bottom:9pt}
+ .hv-ps-eyebrow{margin:0 0 2pt;font:700 8.5pt/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#333}
+ .hv-ps-head h1{margin:0;font-size:17pt;line-height:1.15;color:#000}
+ .hv-ps-status{text-align:right;border:1.2pt solid #000;padding:4pt 8pt;font-family:Arial,sans-serif;flex:none}
+ .hv-ps-status strong{display:block;font-size:9.5pt;letter-spacing:.03em}
+ .hv-ps-status span{display:block;font-size:8.5pt;margin-top:2pt}
+ .hv-ps-loc{margin:0 0 10pt!important;padding:6pt 9pt!important;border:1pt solid #666;background:#f7f7f7!important;font-size:9.5pt!important;max-width:none!important;width:100%!important;box-sizing:border-box!important}
+ .hv-ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:12pt;margin-bottom:10pt}
+ .hv-ps-grid section,.hv-ps-drives{break-inside:avoid}
+ .hv-print-sheet h2{margin:0 0 5pt!important;font:700 10.5pt/1.25 Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.04em;border-bottom:.75pt solid #888;padding-bottom:2pt;color:#000!important}
+ .hv-print-sheet ul{margin:0!important;padding-left:14pt!important}
+ .hv-print-sheet li{margin:0 0 4pt!important;font-size:9.5pt!important;color:#000!important}
+ .hv-ps-drives table{width:100%;border-collapse:collapse;font-size:9.5pt}
+ .hv-ps-drives th,.hv-ps-drives td{border-bottom:.5pt solid #999;padding:4pt 5pt;text-align:left;color:#000!important}
+ .hv-ps-drives th{font-family:Arial,sans-serif;font-size:8.5pt;text-transform:uppercase}
+}

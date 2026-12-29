@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hill View Mountains//4-Season Planner//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hv-winter-granite-belt@hillviewrefuge.au
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270713
+SUMMARY:Hill View Mountains — Winter Milky Way & Frosts Reminder
+LOCATION:Nundubbermere\, QLD 4380 (19 km from Stanthorpe)
+DESCRIPTION:Granite Belt winter reminder: clear Milky Way dark skies\, cris
+ p morning frosts and superb lyrebird calls. Self-contained vans only\; str
+ ictly no pets. Bookings are currently closed — check the website for ope
+ ning dates.
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P7D
+DESCRIPTION:Winter Granite Belt check-in: check Hill View Mountains for boo
+ king status (self-contained only\, no pets).
+END:VALARM
+END:VEVENT
+END:VCALENDAR

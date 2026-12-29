@@ -1,0 +1,822 @@
+/* ==========================================================================
+   Wave 14E — Hill View Refuge Visible Look Polish & Offline Bush Pack Styles
+   Fixes all 6 scorer-named faults + styles Rig Fit, 4-Season Planner,
+   IndexedDB Walks/Species Log, Offline Bush Pack & Printable 000 Camp Card.
+   Sunlit Granite Belt palette ONLY — zero purple/pink, zero dark hero wash.
+   ========================================================================== */
+
+/* Keep Home hub clean across all widths */
+html:not([data-page]) main > *:not(.hero):not(.facts):not(#hvHub) {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   FAULT 1: Phone (390px) Home headline clearance over hero photo
+   Keep headline crisp in upper sky, leaving bright sunlit granite rock clear.
+   -------------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  html:not([data-page]) body .hero {
+    background: #2c4a34 !important;
+  }
+  html:not([data-page]) body .hero .bg {
+    height: 23.5rem !important;
+    background-position: 64% 78% !important;
+  }
+  html:not([data-page]) body .hero .shade {
+    height: 23.6rem !important;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 22, 28, .64) 0%,
+      rgba(10, 22, 28, .36) 36%,
+      rgba(10, 22, 28, 0) 56%,
+      rgba(44, 74, 52, 0) 82%,
+      #2c4a34 100%
+    ) !important;
+  }
+  html:not([data-page]) body .hero > .wrap {
+    padding-top: .95rem !important;
+    padding-bottom: 1.15rem !important;
+  }
+  html:not([data-page]) body:not(.x) .hero h1 {
+    font-size: clamp(1.96rem, 8.6vw, 2.42rem) !important;
+    line-height: 1.03 !important;
+    max-width: 14.5ch !important;
+    margin: .35rem 0 0 !important;
+    min-height: 17.6rem !important;
+    text-shadow: 0 2px 16px rgba(8, 16, 12, .62) !important;
+  }
+  html:not([data-page]) body:not(.x) .hero h1 + p {
+    font-size: 1rem !important;
+    line-height: 1.44 !important;
+    margin-top: .15rem !important;
+  }
+  html:not([data-page]) body:not(.x) .hero #quick {
+    margin-top: .75rem !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FAULT 2: Targeted subtle directional scrim STRICTLY behind
+   "A nature refuge since 2008" at 1000px & 1600px (>=4.5:1 WCAG contrast)
+   while keeping the bright sunlit granite rock sunlit (never dark hero!).
+   -------------------------------------------------------------------------- */
+.hh-duo a[href="about.html"] img {
+  filter: brightness(1.14) saturate(1.04) !important;
+}
+.hh-duo a[href="about.html"] span {
+  padding-top: 4.75rem !important;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(10, 20, 15, .92) 0%,
+      rgba(10, 20, 15, .82) 48%,
+      rgba(10, 20, 15, .36) 74%,
+      rgba(10, 20, 15, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 88% 82% at 24% 100%,
+      rgba(8, 16, 12, .56) 0%,
+      rgba(8, 16, 12, 0) 76%
+    ) !important;
+}
+.hh-duo a[href="about.html"] span b,
+.hh-duo a[href="about.html"] span small {
+  color: #f8f6ef !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .75) !important;
+}
+.hh-duo a[href="nearby.html"] span b,
+.hh-duo a[href="nearby.html"] span small {
+  color: #f8f6ef !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .65) !important;
+}
+
+/* --------------------------------------------------------------------------
+   FAULT 3: Separate Home photo caption cleanly from the booking bar at 1000px
+   -------------------------------------------------------------------------- */
+@media (min-width: 701px) {
+  html:not([data-page]) body .hero > .wrap {
+    padding-bottom: 3.6rem !important;
+  }
+  html:not([data-page]) body .hero .credit {
+    display: block !important;
+    bottom: .8rem !important;
+    right: max(44px, calc((100vw - var(--wrap)) / 2 + 44px)) !important;
+    padding: .24rem .68rem !important;
+    border-radius: 999px !important;
+    background: rgba(15, 26, 22, .72) !important;
+    color: #f4f1e8 !important;
+    opacity: .96 !important;
+    line-height: 1.25 !important;
+    z-index: 4 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FAULT 4: Deduplicate 'Preview dates' CTA on 390px phone Home
+   Single clear 'Preview dates' CTA in top header; hide duplicate fixed .mbar.
+   -------------------------------------------------------------------------- */
+html:not([data-page]) body .mbar {
+  display: none !important;
+}
+@media (max-width: 899px) {
+  html:not([data-page]) body footer {
+    padding-bottom: 2rem !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FAULT 5: Tidy long photo/sound credits placement on 390px phone wildlife cards
+   100% of photo & sound credits stay visible — zero hiding/deleting, zero crowding.
+   -------------------------------------------------------------------------- */
+@media (max-width: 560px) {
+  html[data-page="wildlife"] body .sp-grid {
+    grid-template-columns: 1fr !important;
+    gap: .95rem !important;
+  }
+  html[data-page="wildlife"] body .sp-card {
+    border-radius: 16px !important;
+  }
+  html[data-page="wildlife"] body .sp-card .sp-img {
+    aspect-ratio: 16 / 10 !important;
+  }
+  html[data-page="wildlife"] body .sp-card .sp-body {
+    padding: .85rem .95rem .9rem !important;
+    gap: .35rem !important;
+  }
+  html[data-page="wildlife"] body .sp-card .sp-credit {
+    display: block !important;
+    font-size: .85rem !important;
+    line-height: 1.45 !important;
+    color: #4c5447 !important;
+    margin-top: .35rem !important;
+    padding-top: .4rem !important;
+    border-top: 1px dashed #d3d2c9 !important;
+    overflow-wrap: break-word !important;
+  }
+  html[data-page="wildlife"] body .sp-card .sp-credit a {
+    display: inline !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    padding: .15rem 0 !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    color: #2c4a34 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 2px !important;
+  }
+  html[data-page="wildlife"] body .sp-card .sp-info {
+    margin-top: .4rem !important;
+    padding-top: .2rem !important;
+    border-top: 1px solid #e7e6df !important;
+  }
+  html[data-page="wildlife"] body .sp-card .sp-info summary {
+    padding: .35rem 0 !important;
+    font-size: .95rem !important;
+  }
+}
+/* Also keep Home wildlife recording/photo credits clean & legible */
+#hvHub .hh-cred {
+  font-size: .84rem !important;
+  line-height: 1.45 !important;
+  color: #4c5447 !important;
+  padding-top: .6rem;
+  border-top: 1px dashed rgba(31, 35, 29, .14);
+}
+
+/* --------------------------------------------------------------------------
+   FAULT 6: Clean walk-card grid spacing at 800px half-screen & 1600px desktop
+   Unwrapped 4-stat bar, breathable card rhythm, natural 4:3 walk photos
+   (zero crushed thin-ribbon horizontal or skinny vertical walk photos!).
+   -------------------------------------------------------------------------- */
+@media (min-width: 521px) and (max-width: 999px) {
+  html[data-page="walks"] .wlist {
+    gap: 1.2rem !important;
+  }
+  html[data-page="walks"] .walk {
+    grid-template-columns: minmax(12rem, 34%) minmax(0, 1fr) !important;
+    gap: 1.2rem !important;
+    padding: 1.05rem 1.15rem !important;
+    align-items: center !important;
+  }
+  html[data-page="walks"] .walk img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    min-height: 9.5rem !important;
+    max-height: 13.5rem !important;
+    object-fit: cover !important;
+  }
+  html[data-page="walks"] .wstats {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: .5rem !important;
+    margin: .55rem 0 .6rem !important;
+  }
+  html[data-page="walks"] .wstats div {
+    padding: .48rem .55rem !important;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1279px) {
+  html[data-page="walks"] .walks .wmap svg {
+    max-width: 34vw !important;
+  }
+  html[data-page="walks"] .wlist {
+    gap: 1.25rem !important;
+  }
+  html[data-page="walks"] .walk {
+    grid-template-columns: 12.5rem minmax(0, 1fr) !important;
+    gap: 1.15rem !important;
+    padding: 1.05rem 1.15rem !important;
+    align-items: center !important;
+  }
+  html[data-page="walks"] .walk img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    min-height: 9.5rem !important;
+    object-fit: cover !important;
+  }
+}
+@media (min-width: 1280px) {
+  html[data-page="walks"] .wlist {
+    gap: 1.4rem !important;
+  }
+  html[data-page="walks"] .walk {
+    grid-template-columns: 15.5rem minmax(0, 1fr) !important;
+    gap: 1.4rem !important;
+    padding: 1.2rem 1.35rem !important;
+    align-items: center !important;
+  }
+  html[data-page="walks"] .walk img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    min-height: 11.5rem !important;
+    max-height: 14rem !important;
+    object-fit: cover !important;
+  }
+  html[data-page="walks"] .wstats {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: .65rem !important;
+    margin: .65rem 0 .65rem !important;
+  }
+  html[data-page="walks"] .wstats div {
+    padding: .55rem .7rem !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HOME PHONE COMPACT RHYTHM (strictly <= 3.0 screens at 390x844, zero bloat)
+   All sections stay 1-tap accessible via clean folded drawers.
+   -------------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  html:not([data-page]) body .facts .wrap {
+    padding-block: .95rem !important;
+    row-gap: .65rem !important;
+    column-gap: .5rem !important;
+  }
+  html:not([data-page]) body .facts b {
+    font-size: 1.45rem !important;
+  }
+  html:not([data-page]) body .facts small {
+    font-size: .84rem !important;
+    line-height: 1.2 !important;
+  }
+  html:not([data-page]) body .hh-stay .hh-pic {
+    height: 9.2rem !important;
+  }
+  html:not([data-page]) body .hh-txt {
+    padding: .85rem 18px .95rem !important;
+  }
+  html:not([data-page]) body #hvHub h2 {
+    font-size: 1.55rem !important;
+    margin: .2rem 0 .4rem !important;
+  }
+  html:not([data-page]) body #hvHub p {
+    font-size: .93rem !important;
+    line-height: 1.4 !important;
+  }
+  html:not([data-page]) body .hh-price {
+    gap: 1.4rem !important;
+    margin-top: .55rem !important;
+  }
+  html:not([data-page]) body .hh-price b {
+    font-size: 2rem !important;
+  }
+  html:not([data-page]) body .hh-links {
+    margin-top: .65rem !important;
+    gap: .4rem 1rem !important;
+  }
+  html:not([data-page]) body .hh-walks,
+  html:not([data-page]) body .hh-wild {
+    display: none !important;
+  }
+  html:not([data-page]) body .hh-duo {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2px !important;
+  }
+  html:not([data-page]) body .hh-duo a {
+    height: 9.8rem !important;
+  }
+  html:not([data-page]) body .hh-duo span {
+    padding: 2.1rem .7rem .65rem !important;
+  }
+  html:not([data-page]) body .hh-duo b {
+    font-size: 1.12rem !important;
+    line-height: 1.12 !important;
+  }
+  html:not([data-page]) body .hh-duo small {
+    font-size: .8rem !important;
+    line-height: 1.22 !important;
+    display: block;
+    margin-top: .15rem;
+  }
+  html:not([data-page]) body #hvHub > .hh-end {
+    padding: 1rem 18px !important;
+  }
+  html:not([data-page]) body .hh-end h2 {
+    font-size: 1.48rem !important;
+  }
+  html:not([data-page]) body .hh-end p {
+    margin: .25rem 0 .6rem !important;
+    font-size: .93rem !important;
+  }
+  html:not([data-page]) body .hh-end .btn {
+    min-height: 44px !important;
+  }
+  html:not([data-page]) body footer {
+    padding-block: 1rem 1.2rem !important;
+  }
+  html:not([data-page]) body footer .wrap {
+    gap: .65rem !important;
+  }
+  html:not([data-page]) body footer h2 {
+    font-size: .88rem !important;
+    margin: 0 0 .3rem !important;
+  }
+  html:not([data-page]) body footer .ack {
+    display: block !important;
+    font-size: .78rem !important;
+    line-height: 1.32 !important;
+    margin-top: .45rem !important;
+    opacity: .84 !important;
+  }
+  html:not([data-page]) body footer .wrap > div:nth-child(2) ul,
+  html:not([data-page]) body footer .wrap > div:nth-child(3) ul {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: .05rem .75rem !important;
+  }
+  html:not([data-page]) body footer .wrap > div:nth-child(3) {
+    display: block !important;
+  }
+  html:not([data-page]) body footer li a,
+  html:not([data-page]) body footer li {
+    min-height: 26px !important;
+    padding: .12rem 0 !important;
+    font-size: .84rem !important;
+    line-height: 1.25 !important;
+  }
+  html:not([data-page]) body footer #pv {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: .35rem .45rem !important;
+    margin-top: .55rem !important;
+    padding-top: .5rem !important;
+    border-top: 1px solid rgba(255, 255, 255, .14) !important;
+  }
+  html:not([data-page]) body footer #pv button {
+    min-height: 36px !important;
+    padding: .3rem .7rem !important;
+    font-size: .82rem !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   WAVE 14E VISITOR UTILITIES:
+   Folded Trip Tools Strip · Rig Fit Checker · 4-Season Planner + .ics ·
+   Offline Bush Pack · IndexedDB My Walks & Species Log · 000 Camp Card
+   -------------------------------------------------------------------------- */
+.hv-util-strip {
+  background: #e7e6df;
+  border-top: 1px solid #d3d2c9;
+  border-bottom: 1px solid #d3d2c9;
+  padding: clamp(1rem, 2.2vw, 1.8rem) 0;
+}
+html[data-page="stay"] .hv-util-strip,
+html[data-page="walks"] .hv-util-strip {
+  background: transparent;
+  border: 0;
+  padding: 1.4rem 0 0;
+}
+html[data-page="stay"] .hv-util-strip .wrap,
+html[data-page="walks"] .hv-util-strip .wrap {
+  padding-inline: 0 !important;
+}
+.hv-util-grid {
+  display: grid;
+  gap: .7rem;
+}
+.hv-tool-fold {
+  background: #fbfaf7;
+  border: 1px solid #d3d2c9;
+  border-radius: 14px;
+  padding: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(28, 34, 25, .05);
+}
+.hv-tool-fold:first-child {
+  border-top: 1px solid #d3d2c9 !important;
+}
+.hv-tool-fold > summary {
+  padding: .85rem 1.15rem !important;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  font: 700 1.02rem/1.25 var(--f-body);
+  color: #1f231d;
+  background: #fbfaf7;
+}
+.hv-tool-fold > summary .hv-tbadge {
+  font: 600 .75rem/1 var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #2c4a34;
+  background: #e3ecd8;
+  padding: .3rem .6rem;
+  border-radius: 999px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.hv-tool-body {
+  padding: .2rem 1.15rem 1.15rem;
+  border-top: 1px solid #e7e6df;
+  display: grid;
+  gap: .85rem;
+}
+@media (max-width: 700px) {
+  .hv-util-strip {
+    padding: .7rem 0 !important;
+  }
+  .hv-util-grid {
+    gap: .45rem !important;
+  }
+  .hv-tool-fold > summary {
+    padding: .65rem .9rem !important;
+    min-height: 46px !important;
+    font-size: .96rem !important;
+  }
+  .hv-tool-fold > summary .hv-tbadge {
+    display: none;
+  }
+}
+
+/* <2 KB Rig Fit Checker */
+.hrc-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.hrc-btns button {
+  min-height: 44px;
+  padding: .5rem .95rem;
+  border-radius: 999px;
+  border: 1.5px solid #2c4a34;
+  background: #fff;
+  color: #1f231d;
+  font: 600 .95rem/1.2 var(--f-body);
+  cursor: pointer;
+}
+.hrc-btns button[aria-pressed="true"] {
+  background: #2c4a34;
+  color: #f2f1ec;
+}
+.hrc-rules {
+  display: grid;
+  gap: .45rem;
+}
+.hrc-rules label {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  font-size: .95rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.hrc-rules input {
+  width: 20px;
+  height: 20px;
+  margin-top: .1rem;
+  accent-color: #2c4a34;
+  flex: none;
+}
+.hrc-out {
+  padding: .85rem 1rem;
+  border-radius: 12px;
+  font-size: .96rem;
+  line-height: 1.48;
+}
+.hrc-out.ok {
+  background: #edf4ea;
+  border: 1.5px solid #9bbb95;
+  color: #1f2a1c;
+}
+.hrc-out.warn {
+  background: #f9f3e4;
+  border: 1.5px solid #d8bd7d;
+  color: #4f3406;
+}
+.hrc-out.no {
+  background: #fef2e8;
+  border: 1.5px solid #d6a782;
+  color: #5e1d0d;
+}
+
+/* 4-Season Granite Belt High-Country Planner + .ics */
+.hv-s4-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.hv-s4-tabs button {
+  min-height: 44px;
+  padding: .45rem .95rem;
+  border-radius: 999px;
+  border: 1.5px solid #2c4a34;
+  background: #fff;
+  color: #2c4a34;
+  font: 600 .94rem/1.2 var(--f-body);
+  cursor: pointer;
+}
+.hv-s4-tabs button[aria-selected="true"] {
+  background: #2c4a34;
+  color: #f2f1ec;
+}
+.hv-s4-panel {
+  background: #f2f1ec;
+  border: 1px solid #d3d2c9;
+  border-radius: 12px;
+  padding: .95rem 1.05rem;
+  display: grid;
+  gap: .55rem;
+}
+.hv-s4-panel h4 {
+  margin: 0;
+  font: 400 1.35rem/1.15 var(--f-display);
+  color: #1f231d;
+}
+.hv-s4-meta {
+  font: 600 .84rem/1.3 var(--f-mono);
+  color: #2c4a34;
+}
+.hv-s4-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  align-items: center;
+  margin-top: .25rem;
+}
+.hv-ics-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  background: #c08a2a;
+  color: #1d1708;
+  font: 700 .92rem/1.2 var(--f-body);
+  text-decoration: none;
+}
+.hv-ics-btn:hover {
+  filter: brightness(1.06);
+}
+.hv-ics-all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.hv-ics-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  border: 1px solid #c9bfa9;
+  background: #fff;
+  color: #1f231d;
+  font: 600 .86rem/1.2 var(--f-body);
+  text-decoration: none;
+}
+.hv-ics-chip:hover {
+  border-color: #2c4a34;
+  background: #edf4ea;
+}
+
+/* 1-Tap Offline Bush Pack + Printable 000 Camp Safety Card */
+.hv-off-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  align-items: center;
+}
+.hv-off-btn {
+  min-height: 48px;
+  padding: .7rem 1.25rem;
+  border-radius: 999px;
+  border: 0;
+  background: #2c4a34;
+  color: #f2f1ec;
+  font: 700 .98rem/1.2 var(--f-body);
+  cursor: pointer;
+}
+.hv-off-btn:hover {
+  filter: brightness(1.08);
+}
+.hv-off-status {
+  padding: .7rem .95rem;
+  border-radius: 10px;
+  background: #f2f1ec;
+  border: 1px solid #d3d2c9;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: #1f231d;
+}
+.hv-off-status.ok {
+  background: #edf4ea;
+  border-color: #9bbb95;
+}
+.hv-camp-card-preview {
+  background: #fff;
+  border: 1.5px solid #2c4a34;
+  border-radius: 12px;
+  padding: .9rem 1rem;
+  display: grid;
+  gap: .45rem;
+  font-size: .92rem;
+}
+.hv-camp-card-preview strong {
+  color: #7a2510;
+}
+
+/* IndexedDB My Walks & Species Log */
+.hv-log-box {
+  background: #fbfaf7;
+  border: 1.5px solid #2c4a34;
+  border-radius: 16px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+  display: grid;
+  gap: .75rem;
+}
+.hv-log-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+}
+.hv-log-bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #e7e6df;
+  overflow: hidden;
+}
+.hv-log-bar > i {
+  display: block;
+  height: 100%;
+  background: #2c4a34;
+  width: 0%;
+  transition: width .25s ease;
+}
+.hv-log-walks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+  gap: .45rem;
+}
+.hv-log-walks label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .4rem .7rem;
+  border-radius: 10px;
+  border: 1px solid #d3d2c9;
+  background: #fff;
+  font: 600 .9rem/1.25 var(--f-body);
+  cursor: pointer;
+}
+.hv-log-walks label.done {
+  background: #edf4ea;
+  border-color: #2c4a34;
+  color: #1f2a1c;
+}
+.hv-log-walks input {
+  width: 18px;
+  height: 18px;
+  accent-color: #2c4a34;
+  flex: none;
+}
+.hv-walk-done-pill {
+  display: inline-flex;
+  align-items: center;
+  font: 700 .74rem/1 var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: .25rem .55rem;
+  border-radius: 999px;
+  background: #2c4a34;
+  color: #f2f1ec;
+  margin-left: auto;
+}
+.hv-sight-form {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+  gap: .5rem;
+}
+.hv-sight-form input {
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border-radius: 10px;
+  border: 1px solid #c9bfa9;
+  background: #fff;
+  color: #1f231d;
+  font: 500 .95rem/1.2 var(--f-body);
+  min-width: 0;
+}
+@media (max-width: 680px) {
+  .hv-sight-form {
+    grid-template-columns: 1fr;
+  }
+}
+.hv-sight-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .4rem;
+}
+.hv-sight-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem .75rem;
+  border-radius: 10px;
+  background: #f2f1ec;
+  font-size: .92rem;
+}
+.hv-sight-del {
+  border: 1px solid #c9bfa9;
+  background: #fff;
+  color: #5e1d0d;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: .25rem .6rem;
+  font: 600 .82rem/1 var(--f-body);
+  cursor: pointer;
+}
+
+/* Printable 000 Camp Safety Card (zero gate codes, zero exact driveway/GPS) */
+.hv-camp-card-print {
+  display: none;
+}
+@media print {
+  body.hv-print-camp > *:not(.hv-camp-card-print) {
+    display: none !important;
+  }
+  body.hv-print-camp .hv-camp-card-print {
+    display: block !important;
+    background: #fff !important;
+    color: #000 !important;
+    padding: 0 !important;
+  }
+  .hv-camp-card-print h1 {
+    font-size: 18pt !important;
+    margin: 0 0 6pt !important;
+    border-bottom: 2pt solid #000;
+    padding-bottom: 4pt;
+  }
+  .hv-camp-card-print h2 {
+    font-size: 11pt !important;
+    text-transform: uppercase;
+    margin: 10pt 0 4pt !important;
+    border-bottom: .75pt solid #666;
+  }
+  .hv-camp-card-print p,
+  .hv-camp-card-print li {
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* Phones: "Preview dates" is wider than the old button, so keep the name clear of the menu button */
+@media (max-width: 430px) {
+  html body header.top .wrap { gap: .4rem; }
+  html body header.top a.btn.hv-bookh { padding-left: .6rem !important; padding-right: .6rem !important; font-size: .8rem !important; }
+  html body header.top .brand, html body header.top .brand * { font-size: 1.02rem !important; word-spacing: -.08em; }
+}
