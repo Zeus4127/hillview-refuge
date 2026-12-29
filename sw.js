@@ -1,4 +1,4 @@
-const CACHE="hillview-v15-r1";
+const CACHE="hillview-v16-r1";
 const CORE_FILES=[
   "./",
   "./index.html","./stay.html","./book.html","./walks.html","./wildlife.html","./nearby.html","./about.html",

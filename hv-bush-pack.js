@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 
-var CACHE_NAME='hillview-v15-r1';
+var CACHE_NAME='hillview-v16-r1';
 var OFFLINE_URLS=[
   './',
   './index.html','./stay.html','./book.html','./walks.html','./wildlife.html','./nearby.html','./about.html',
@@ -31,7 +31,7 @@ var SEASONS={
     months:'March – May · Crisp walking & harvest',
     temp:'Days ~19–24 °C · Nights ~7–12 °C',
     title:'Golden Granite Belt walking & cellar-door harvest',
-    body:'Mild, clear days across all 12 marked tracks (23 km), turning orchard and vineyard foliage around Glen Aplin and Ballandean, and comfortable campfire evenings without peak summer heat.',
+    body:'Mild, clear days across all 12 marked tracks (22 km), turning orchard and vineyard foliage around Glen Aplin and Ballandean, and comfortable campfire evenings without peak summer heat.',
     tip:'Best season for longer summit loops (Summit Track & Boundary walks) and harvest cellar-door drives.',
     ics:'cal/hillview-autumn.ics',
     icsLabel:'Download Autumn reminder (.ics)'
@@ -340,7 +340,7 @@ function mountWalksLog(){
   box.setAttribute('aria-labelledby','hvLogH');
   box.innerHTML=
     '<div class="hv-log-top">'+
-      '<div><p class="eyebrow" style="margin:0 0 .2rem">Your walks log, saved on this phone</p><h3 id="hvLogH" style="margin:0;font:400 1.45rem/1.15 var(--f-display)">My Walks &amp; Species Log</h3></div>'+
+      '<div><p class="eyebrow" style="margin:0 0 .2rem">Your walks log, saved on this device</p><h3 id="hvLogH" style="margin:0;font:400 1.45rem/1.15 var(--f-display)">My Walks &amp; Species Log</h3></div>'+
       '<strong id="hvLogCount" role="status" aria-live="polite" style="font:700 1rem/1.2 var(--f-mono);color:#2c4a34">0 of 12 walks completed</strong>'+
     '</div>'+
     '<div class="hv-log-bar" aria-hidden="true"><i id="hvLogFill"></i></div>'+
