@@ -5,15 +5,15 @@
 (function(){
 'use strict';
 
-var CACHE_NAME='hillview-v17-r1';
+var CACHE_NAME='hillview-v17-r3';
 var OFFLINE_URLS=[
   './',
-  './index.html','./stay.html','./book.html','./walks.html','./wildlife.html','./nearby.html','./about.html',
+  './index.html','./stay.html','./book.html','./walks.html','./wildlife.html','./nearby.html','./about.html','./app/index.html',
   './hv-pages.js','./hv-pages.css','./hv-polish.css','./hv-polish2.css','./hv-polish3.css','./hv-polish4.css','./hv-theme.css','./hv-finder.css','./hv-wave14.css',
   './hv-polish.js','./hv-polish2.js','./hv-polish3.js','./hv-finder.js','./hv-rig-check.js','./hv-bush-pack.js',
   './toons.js','./flora.js','./proto.js','./manifest.webmanifest',
   './fonts/hv-fonts.css','./fonts/figtree-400-latin-2.woff2','./fonts/gloock-400-latin-4.woff2','./fonts/ibm-plex-mono-500-latin-6.woff2',
-  './data/qa.js','./data/species.js','./data/species-more.js','./data/nearby.js','./data/trails.json','./data/venues.json',
+  './data/qa.js','./data/species.js','./data/species-more.js','./data/nearby.js','./data/venues.json',
   './cal/hillview-autumn.ics','./cal/hillview-winter.ics','./cal/hillview-spring.ics','./cal/hillview-summer.ics',
   './photos/lookout.jpg','./photos/lookout-small.jpg','./photos/lookout-640.jpg',
   './photos/land-3.jpg','./photos/land-9.jpg','./photos/land-10.jpg','./photos/land-11.jpg','./photos/land-18.jpg','./photos/land-19.jpg',
@@ -28,9 +28,9 @@ var OFFLINE_URLS=[
 var SEASONS={
   autumn:{
     label:'Autumn',
-    months:'March – May · Crisp walking & harvest',
+    months:'March – May · Crisp days & harvest',
     temp:'Days ~19–24 °C · Nights ~7–12 °C',
-    title:'Golden Granite Belt walking & cellar-door harvest',
+    title:'Golden Granite Belt days & cellar-door harvest',
     body:'Mild, clear days, turning orchard and vineyard foliage around Glen Aplin and Ballandean, and comfortable campfire evenings without peak summer heat. Our 12 planned walks (22 km) are not open or marked yet.',
     tip:'Best season for harvest cellar-door drives, and for the longer planned walks once they open.',
     ics:'cal/hillview-autumn.ics',
@@ -379,7 +379,7 @@ function mountWalksLog(){
     return cards.map(function(c,idx){
       var id=c.getAttribute('data-id')||('walk-'+(idx+1));
       var h=c.querySelector('h3');
-      var name=h?h.textContent.replace(/\s+(Easy|Moderate|Hard)\s*$/i,'').replace(/\s*✓\s*Walked\s*$/i,'').trim():('Walk '+(idx+1));
+      var name=h?h.textContent.replace(/\s+(Easy|Moderate|Hard)\s*$/i,'').replace(/\s*✓\s*Ticked\s*$/i,'').trim():('Walk '+(idx+1));
       return {id:id,name:name,el:c};
     });
   }
@@ -397,7 +397,7 @@ function mountWalksLog(){
         if(isDone&&!pill){
           pill=document.createElement('span');
           pill.className='hv-walk-done-pill';
-          pill.textContent='✓ Walked';
+          pill.textContent='✓ Ticked';
           h.appendChild(pill);
         }else if(!isDone&&pill){
           pill.remove();
@@ -558,7 +558,7 @@ function init(){
   }else if(page==='stay'){
     var stWrap=document.querySelector('#stay > .wrap');
     if(stWrap&&!document.getElementById('hvTripTools')){
-      stWrap.insertAdjacentHTML('beforeend',buildToolsHtml({openRig:true,openSeasons:false,openOffline:false}));
+      stWrap.insertAdjacentHTML('beforeend',buildToolsHtml({openRig:innerWidth>=700,openSeasons:false,openOffline:false}));
       wireTools(document.getElementById('hvTripTools'));
     }
   }else if(page==='walks'){

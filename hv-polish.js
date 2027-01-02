@@ -160,7 +160,7 @@
         var b=el('div','hv-spmore');var l=el('div');l.appendChild(el('h3','','Over 2,000 species on record'));l.appendChild(el('p','muted',t.p.replace(/ Search, or pick a group\.?/,'')));b.appendChild(l);
         var a=el('a','btn','Explore all the species →');a.href='wildlife.html';b.appendChild(a);
         var cr=w.querySelector('details.hv-credits');w.insertBefore(b,cr||null);})();
-      (function(){var wk=document.getElementById('walks'),st=document.getElementById('stay');if(wk&&st)teaser('hvWalkTeaser',wk,[['photos/land-22-640.jpg','Granite boulders on the Summit Track'],['photos/land-10-640.jpg','Bush track through the gums'],['photos/lookout-640.jpg','View from the lookout'],['photos/land-30-640.jpg','Granite country at sunset']],['12 planned walks, not open yet','1.3 km stroll to a 12 km hike','Real height data','3D fly-over of the property'],'See the walks and 3D map →','walks.html',st);})();
+      (function(){var wk=document.getElementById('walks'),st=document.getElementById('stay');if(wk&&st)teaser('hvWalkTeaser',wk,[['photos/land-22-640.jpg','Granite boulders on the Summit Track'],['photos/land-10-640.jpg','Bush track through the gums'],['photos/lookout-640.jpg','View from the lookout'],['photos/land-30-640.jpg','Granite country at sunset']],['12 planned walks, not open yet','About 1½ km to about 12 km each','Real height data','3D fly-over of the property'],'See the walks and 3D map →','walks.html',st);})();
       teaser('hvEatTeaser',eat,[],
         ['Cellar doors','National parks','Lookouts','Farm gates &amp; markets','Towns'],'See all the places →','nearby.html',near);
       // homepage order: practical things near the prices and booking

@@ -38,7 +38,7 @@ html[data-page] #cabins .cabin-teaser{margin:0}
  html[data-page] .hv-pagehead{padding-block:1.2rem!important}
 }
 @media(max-width:700px){
- html[data-page="walks"] #wlist.hv-short .walk:nth-of-type(n+4){display:none}
+ html[data-page="walks"] #wlist.hv-short .walk:nth-of-type(n+2){display:none}
  html[data-page] .hv-pagehead .hv-back{margin-bottom:.4rem}
 }
 /* shorter lists until "show more" (all items stay one tap away) */
