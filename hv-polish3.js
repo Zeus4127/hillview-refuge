@@ -76,7 +76,7 @@ ready(function(){
    var book=document.getElementById('book');
    if(book&&!document.querySelector('.hv-links')){
     var l=document.createElement('div');l.className='hv-links';
-    l.innerHTML='<a href="wildlife.html"><span>Animals, plants and bugs<small>Over 2,000 species, with photos</small></span></a><a href="nearby.html"><span>Things to do nearby<small>Cellar doors, parks, farm gates</small></span></a><a href="walks.html"><span>Walks and 3D map<small>12 marked walks, fly over the property</small></span></a>';
+    l.innerHTML='<a href="wildlife.html"><span>Animals, plants and bugs<small>Over 2,000 species, with photos</small></span></a><a href="nearby.html"><span>Things to do nearby<small>Cellar doors, parks, farm gates</small></span></a><a href="walks.html"><span>Walks and 3D map<small>12 planned walks, not open yet</small></span></a>';
     book.parentNode.insertBefore(l,book);
    }
   }

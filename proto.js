@@ -86,7 +86,7 @@
       if (busy || !/^Thanks/.test(wmsg.textContent.trim())) return;
       busy = true;
       wmsg.innerHTML = "<strong>You're on the cabin list (preview).</strong> Nothing was sent. Once cabins open, this is where you'd hear first. " +
-        '<a href="#walks">Explore the walks</a>';
+        '<a href="#walks">See the planned walks</a>';
       wmsg.className = "hv-wait-ok";
       wform.hidden = true;
       busy = false;

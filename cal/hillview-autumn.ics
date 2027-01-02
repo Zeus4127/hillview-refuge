@@ -10,15 +10,15 @@ DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270413
 SUMMARY:Hill View Mountains — Autumn Walking & Harvest Reminder
 LOCATION:Nundubbermere\, QLD 4380 (19 km from Stanthorpe)
-DESCRIPTION:Granite Belt autumn reminder: crisp walking days on 12 tracks (
- 22 km)\, golden foliage and cellar door harvest. Self-contained vans only\
- ; strictly no pets. Bookings are currently closed — check the website fo
- r opening dates.
+DESCRIPTION:Granite Belt autumn reminder: crisp clear days (our 12 planned
+  walks are not open yet)\, golden foliage and cellar door harvest. Self-c
+ ontained vans only\; strictly no pets. Bookings are currently closed — 
+ check the website for opening dates.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P7D
-DESCRIPTION:Autumn Granite Belt check-in: check Hill View Mountains for boo
- king status (self-contained only\, no pets).
+DESCRIPTION:Autumn Granite Belt check-in: check Hill View Mountains for bo
+ oking status (self-contained only\, no pets).
 END:VALARM
 END:VEVENT
 END:VCALENDAR

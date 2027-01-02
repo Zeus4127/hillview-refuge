@@ -3,7 +3,7 @@
 var P={
  stay:{keep:['stay','sites','cabins','know'],tabs:['Prices and the stay','The ten sites','Cabins coming','Know before you go'],photo:'land-21-hd.jpg',eb:'The stay',h1:'Ten caravan sites among the granite',lede:'Prices, the ten sites and what to know before you come. Self-contained vans only.'},
  book:{keep:['dates','book','faq'],tabs:['Pick your nights','Your details','Questions'],photo:'land-18-hd.jpg',eb:'Book',h1:'Preview dates',lede:'Preview your nights and guide rates. Bookings are not open yet.'},
- walks:{keep:['walks','explore'],tabs:['The twelve walks','Fly over in 3D'],photo:'land-32-hd.jpg',eb:'Walks on the property',h1:'Twelve walks on 22 km of tracks',lede:'From a 25 minute stroll to a half-day climb to the summit.'},
+ walks:{keep:['walks','explore'],tabs:['The planned walks','Fly over in 3D'],photo:'land-32-hd.jpg',eb:'Walks on the property',h1:'Twelve planned walks on 22\u00a0km of tracks',lede:'Not open yet and not marked on the ground. From a 25 minute stroll to a half-day climb to the summit.'},
  wildlife:{keep:['species','clips'],tabs:['The species','Short clips'],eb:'Every living thing on record',h1:'Animals, plants & bugs',lede:'Over 2,000 species recorded on the refuge and within 10 km.',photo:'kangaroo-hd.jpg'},
  nearby:{keep:['eat','nearby'],tabs:['Places to go','Getting here'],eb:'Getting here and nearby',h1:'Close to town, far from everything',lede:'Places to go nearby, and how to get here.',photo:'land-26-hd.jpg'},
  about:{keep:['refuge','wildlife','seasons','granite','host-sec','ask'],tabs:['The refuge','Wildlife','Four seasons','The land','Your host','Ask the refuge'],photo:'land-30-hd.jpg',eb:'The refuge',h1:'Hillview Nature Refuge',lede:'The land, its animals, the four seasons and your host.'}
@@ -54,7 +54,7 @@ if(page&&P[page]){
  var icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
  hub.innerHTML=
  '<section class="hh-stay" aria-labelledby="hhStay"><a class="hh-pic" href="stay.html" tabindex="-1" aria-hidden="true"><img src="photos/land-21.jpg" srcset="photos/land-21-640.jpg 640w,photos/land-21.jpg 1280w,photos/land-21-hd.jpg 1920w" sizes="(max-width:700px) 100vw,58vw" alt="" loading="lazy"></a><div class="hh-txt"><p class="eyebrow">The stay</p><h2 id="hhStay">Pull in, switch off, and let the granite do the rest.</h2><p>Ten private caravan sites, each with a fire pit and drinking water. Self-contained vans only.</p><div class="hh-price"><div><b>$60</b><span>a night, Sun to Thu</span></div><div><b>$80</b><span>a night, Fri and Sat</span></div></div><div class="hh-links"><a class="btn dark" href="stay.html">See the stay</a><a class="hh-more" href="stay.html#sites">Pick from the ten sites</a></div></div></section>'+
- '<section class="hh-walks" aria-labelledby="hhWalks"><div class="hh-map wmap" id="hhMap" aria-hidden="true"></div><div class="wrap"><div class="hh-wtxt"><p class="eyebrow">Walks on the property</p><h2 id="hhWalks">Twelve walks on 22 km of tracks</h2><p>From a 25 minute stroll to the dam to a half-day climb to the 976 m summit. Every track is drawn over the real aerial photo.</p><div class="hh-links"><a class="btn hh-light" href="walks.html">See all twelve walks</a><a class="hh-more" href="walks.html#explore">Fly over it in 3D</a></div></div></div></section>'+
+ '<section class="hh-walks" aria-labelledby="hhWalks"><div class="hh-map wmap" id="hhMap" aria-hidden="true"></div><div class="wrap"><div class="hh-wtxt"><p class="eyebrow">Walks on the property</p><h2 id="hhWalks">Twelve planned walks on 22 km of tracks</h2><p>From a 25 minute stroll to the dam to a half-day climb to the 976 m summit. Not open yet and not marked on the ground.</p><div class="hh-links"><a class="btn hh-light" href="walks.html">See the planned walks</a><a class="hh-more" href="walks.html#explore">Fly over it in 3D</a></div></div></div></section>'+
  '<section class="hh-wild" aria-labelledby="hhWild"><div class="wrap hh-whead"><div><p class="eyebrow">Wildlife</p><h2 id="hhWild">Hear who you’ll share it with</h2></div><p>Over 2,000 species are on record here and within 10 km. Tap a photo to hear the real animal. <a class="hh-more" href="wildlife.html">Search them all</a></p></div><div class="hh-row">'+
  calls.filter(function(c){return c[1]}).map(function(c){return '<button type="button" class="hh-an" data-call="'+c[1]+'" aria-label="Hear the '+c[2].toLowerCase()+'"><img src="photos/'+c[0]+'.jpg" srcset="photos/'+c[0]+'-640.jpg 640w,photos/'+c[0]+'.jpg 1280w" sizes="(max-width:700px) 78vw,30vw" alt="'+c[2]+'" loading="lazy"><span class="hh-ic">'+icon+'</span><span class="hh-nm"><b>'+c[2]+'</b><small>'+c[3]+'</small></span></button>'}).join('')+
  '</div><p class="wrap hh-cred">Recordings: Rob Gordon (CC0), JJ Harrison (CC BY-SA 4.0), Will Cornwell and Joseph Aubert (CC BY 4.0). Photos: JJ Harrison (CC BY-SA 3.0), John Manger, CSIRO (CC BY 3.0), Julian Herzog (CC BY 4.0).</p></section>'+
@@ -129,9 +129,9 @@ window.addEventListener('load',function(){setTimeout(function(){
     },
     parks:{
       label:'National Parks & Walks',
-      note:'Private tracks start right at camp; iconic Granite Belt & border national parks sit a short country drive away.',
+      note:'Our own planned walks are not open yet; iconic Granite Belt & border national parks sit a short country drive away.',
       rows:[
-        ['On-property Refuge Tracks (12 walks · 976 m summit)','0 km','22 km on site'],
+        ['On-property planned walks (12, to the 976 m summit)','0 km','Not open yet'],
         ['Girraween National Park (The Pyramid & Granite Arch)','24 km','~31 min'],
         ['Storm King Dam (Stanthorpe)','24 km','~33 min'],
         ['Sundown National Park (Glenlyon — rugged bush/4WD)','25 km','~75 min'],
@@ -174,9 +174,9 @@ window.addEventListener('load',function(){setTimeout(function(){
           '<li><strong>Signal &amp; Emergency:</strong> mobile reception varies (higher ground better; download maps before arrival). Emergency: <strong>000</strong> (or <strong>112</strong> mobile).</li>'+
         '</ul></section>'+
       '</div>'+
-      '<section class="hv-ps-drives"><h2>On-Property Walks &amp; Verified Granite Belt Drives</h2>'+
+      '<section class="hv-ps-drives"><h2>Planned Walks &amp; Verified Granite Belt Drives</h2>'+
         '<table><thead><tr><th>Destination</th><th>Distance</th><th>Typical Drive / Note</th></tr></thead><tbody>'+
-          '<tr><td>Property Walks (Summit Track, Granite Knoll, Camp Dam &amp; 9 more)</td><td>On site</td><td>12 marked walks &middot; 22 km total</td></tr>'+
+          '<tr><td>Planned walks (Summit Track, Granite Knoll, Camp Dam &amp; 9 more)</td><td>On site</td><td>12 planned walks &middot; 22 km total &middot; not open or marked yet</td></tr>'+
           '<tr><td>Mountview Wines (Glen Aplin) / Kominos Wines / Jester Hill</td><td>under 5 km to about 6 km</td><td>under 15 min (38 Granite Belt wineries nearby)</td></tr>'+
           '<tr><td>The Ballandean Pub &amp; Ballandean Estate Wines</td><td>about 13 km</td><td>~23&ndash;29 min</td></tr>'+
           '<tr><td>Stanthorpe Town Centre (supermarket, fuel, cafes, markets)</td><td>19 km</td><td>~29 min</td></tr>'+
@@ -203,6 +203,13 @@ window.addEventListener('load',function(){setTimeout(function(){
         msg:'There is no amenities block, toilet, shower, dump point, or mains power on site. Only self-contained caravans, campervans and motorhomes with their own onboard toilet and grey-water containment can camp here.'
       };
     }
+    if(!st.len){
+      return {
+        tone:'warn',
+        badge:'Pick your rig length first',
+        msg:'We can\'t say whether your rig fits until you choose its length above.'
+      };
+    }
     if(st.len==='large'||st.height==='tall'){
       var reasons=[];
       if(st.len==='large')reasons.push('8 m+ overall length / fifth-wheeler / bus turning room');
@@ -216,8 +223,8 @@ window.addEventListener('load',function(){setTimeout(function(){
     var kindLbl=st.type==='camper'?'Self-contained campervan / motorhome':'Self-contained caravan';
     return {
       tone:'ok',
-      badge:'Good fit once bookings open',
-      msg:kindLbl+' ('+(st.len==='compact'?'under 6 m':'6–8 m')+', standard roof height, no pets) suits all 10 private unpowered granite sites ($60 Sun–Thu · $80 Fri–Sat guide rates). Drinking water tap and fire pit at camp — arrive with tanks topped up and solar/battery power ready. Bookings are currently closed.'
+      badge:'Likely fit once bookings open',
+      msg:kindLbl+' ('+(st.len==='compact'?'under 6 m':'6–8 m')+', standard roof height, no pets) is a likely fit for our 10 private unpowered granite sites; access and the best site are confirmed once bookings open ($60 Sun–Thu · $80 Fri–Sat guide rates). Drinking water tap and fire pit at camp — arrive with tanks topped up and solar/battery power ready. Bookings are currently closed.'
     };
   }
 
@@ -231,7 +238,7 @@ window.addEventListener('load',function(){setTimeout(function(){
   }
 
   function quickCheckHtml(){
-    var init=evalRigFit({type:'van',len:'standard',height:'standard',self:'yes',pet:'no'});
+    var init=evalRigFit({type:'van',len:'',height:'standard',self:'yes',pet:'no'});
     return '<section class="hv-qc" id="hvVanCheck" aria-labelledby="hvQcH"><div class="wrap"><div class="hv-qc-card">'+
       '<div class="hv-qc-top">'+
         '<div><p class="eyebrow">Caravan &amp; rig fit quick-check</p><h2 id="hvQcH">Check your rig before you plan a Granite Belt trip</h2>'+
@@ -241,7 +248,7 @@ window.addEventListener('load',function(){setTimeout(function(){
       '<dl class="hv-qc-stats">'+
         '<div><dt>Sites</dt><dd>10 private unpowered</dd></div>'+
         '<div><dt>Guide rates</dt><dd>$60 Sun–Thu · $80 Fri–Sat</dd></div>'+
-        '<div><dt>Walking tracks</dt><dd>12 walks · 22 km</dd></div>'+
+        '<div><dt>Planned walks</dt><dd>12 · 22 km · not open yet</dd></div>'+
         '<div><dt>Recorded wildlife</dt><dd>2,184 species</dd></div>'+
         '<div><dt>Pets policy</dt><dd>Strictly no pets</dd></div>'+
         '<div><dt>Rig requirement</dt><dd>Self-contained vans only</dd></div>'+
@@ -255,7 +262,7 @@ window.addEventListener('load',function(){setTimeout(function(){
           '<button type="button" data-rig="pet" aria-pressed="false">Travelling with a pet?</button>'+
         '</div>'+
         '<div class="hv-qc-grid">'+
-          '<label class="hv-qc-field"><span>Rig length</span><select id="hvRigLen" class="hv-qc-select"><option value="compact">Compact (under 6 m)</option><option value="standard" selected>Standard (6–8 m)</option><option value="large">Large rig (8 m+ / fifth-wheeler / bus)</option></select></label>'+
+          '<label class="hv-qc-field"><span>Rig length</span><select id="hvRigLen" class="hv-qc-select"><option value="" selected>Choose your length</option><option value="compact">Compact (under 6 m)</option><option value="standard">Standard (6–8 m)</option><option value="large">Large rig (8 m+ / fifth-wheeler / bus)</option></select></label>'+
           '<label class="hv-qc-field"><span>Roof height &amp; tree clearance</span><select id="hvRigHeight" class="hv-qc-select"><option value="standard" selected>Standard van height (under 3.1 m)</option><option value="tall">Tall rig / high A/C or racks (3.1 m+)</option></select></label>'+
           '<label class="hv-qc-field"><span>Onboard toilet &amp; grey water?</span><select id="hvRigSelf" class="hv-qc-select"><option value="yes" selected>Yes — fully self-contained</option><option value="no">No — need toilets/showers</option></select></label>'+
           '<label class="hv-qc-field"><span>Travelling with pets?</span><select id="hvRigPet" class="hv-qc-select"><option value="no" selected>No pets</option><option value="yes">Yes — bringing a dog / pet</option></select></label>'+
@@ -285,7 +292,7 @@ window.addEventListener('load',function(){setTimeout(function(){
       '<div class="hv-3d-grid">'+
       '<article class="hv-3d-card"><img src="map/poster.jpg" alt="3D terrain flyover of Hill View Mountains granite refuge" loading="lazy"><div class="hv-3d-body">'+
       '<span class="hv-3d-tag">Live in browser</span><h3>3D Aerial Terrain Flyover</h3>'+
-      '<p>Real Granite Belt elevation draped with property aerial photography, day-to-night wildlife spotting, and offline trail orientation for all 12 walks (22 km).</p>'+
+      '<p>Real Granite Belt elevation draped with property aerial photography, day-to-night wildlife spotting, and a look at where the 12 planned walks go (22 km, not open yet).</p>'+
       '<div class="hv-3d-acts"><a class="btn dark" href="walks.html#explore">Open 3D flyover</a><a class="hv-3d-lnk" href="map3d/index.html">Direct full-screen map</a></div>'+
       '</div></article>'+
       '<article class="hv-3d-card"><img src="photos/land-32.jpg" srcset="photos/land-32-640.jpg 640w,photos/land-32.jpg 1280w" sizes="(max-width:760px) 100vw,46vw" alt="Granite tors and woodland setting for the on-property 3D game" loading="lazy"><div class="hv-3d-body">'+
@@ -298,7 +305,7 @@ window.addEventListener('load',function(){setTimeout(function(){
 
   function wireQuickCheck(root){
     if(!root)return;
-    var st={type:'van',len:'standard',height:'standard',self:'yes',pet:'no'};
+    var st={type:'van',len:'',height:'standard',self:'yes',pet:'no'};
     var selLen=root.querySelector('#hvRigLen');
     var selHeight=root.querySelector('#hvRigHeight');
     var selSelf=root.querySelector('#hvRigSelf');

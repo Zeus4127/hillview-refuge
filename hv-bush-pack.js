@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 
-var CACHE_NAME='hillview-v16-r1';
+var CACHE_NAME='hillview-v17-r1';
 var OFFLINE_URLS=[
   './',
   './index.html','./stay.html','./book.html','./walks.html','./wildlife.html','./nearby.html','./about.html',
@@ -31,8 +31,8 @@ var SEASONS={
     months:'March – May · Crisp walking & harvest',
     temp:'Days ~19–24 °C · Nights ~7–12 °C',
     title:'Golden Granite Belt walking & cellar-door harvest',
-    body:'Mild, clear days across all 12 marked tracks (22 km), turning orchard and vineyard foliage around Glen Aplin and Ballandean, and comfortable campfire evenings without peak summer heat.',
-    tip:'Best season for longer summit loops (Summit Track & Boundary walks) and harvest cellar-door drives.',
+    body:'Mild, clear days, turning orchard and vineyard foliage around Glen Aplin and Ballandean, and comfortable campfire evenings without peak summer heat. Our 12 planned walks (22 km) are not open or marked yet.',
+    tip:'Best season for harvest cellar-door drives, and for the longer planned walks once they open.',
     ics:'cal/hillview-autumn.ics',
     icsLabel:'Download Autumn reminder (.ics)'
   },
@@ -52,7 +52,7 @@ var SEASONS={
     temp:'Days ~20–26 °C · Nights ~6–12 °C',
     title:'Granite wildflowers & peak birding across 2,184 species',
     body:'Bushland bursts into golden wattles, native orchids, and heathland blooms while spring migrants lift bird activity across the 1,150-acre Queensland Nature Refuge.',
-    tip:'Bring binoculars and use the offline 2,184-species guide & Walks Log to tick wildlife spotted along the trails.',
+    tip:'Bring binoculars and use the offline 2,184-species guide & Walks Log to tick the wildlife you spot.',
     ics:'cal/hillview-spring.ics',
     icsLabel:'Download Spring reminder (.ics)'
   },
@@ -61,8 +61,8 @@ var SEASONS={
     months:'December – February · 976 m cool altitude escape',
     temp:'Days ~26–30 °C · Nights ~14–17 °C',
     title:'High-country 976 m altitude relief above coastal humidity',
-    body:'Sitting between 830 m camp elevation and the 976 m granite summit keeps nights noticeably fresher than Brisbane or the coast. Start longer walks early and enjoy shady boulder gullies.',
-    tip:'Carry 2 L+ water per hiker, start summit climbs early morning, and check QLD fire bans before lighting campfires.',
+    body:'Sitting between 830 m camp elevation and the 976 m granite summit keeps nights noticeably fresher than Brisbane or the coast. Enjoy the shady boulder gullies.',
+    tip:'Carry 2 L+ water each, head out early in the morning, and check QLD fire bans before lighting campfires.',
     ics:'cal/hillview-summer.ics',
     icsLabel:'Download Summer reminder (.ics)'
   }
@@ -152,7 +152,7 @@ function mountCampSafetyCard(){
       '<h2>Bush &amp; Snakebite First Aid Basics</h2>'+
       '<ul>'+
         '<li><strong>Snakebite (AU PIT):</strong> Call 000, keep the person completely still and calm, apply a firm Pressure Immobilisation Bandage over the bite and up the whole limb, and splint. Never wash, cut, suck, or apply a tourniquet.</li>'+
-        '<li><strong>Fire &amp; Water Safety:</strong> Check QLD Rural Fire Service bans before lighting campfires; use purchased firewood packs only (do not collect fallen refuge timber). Carry drinking water on every walk (830–976 m altitude).</li>'+
+        '<li><strong>Fire &amp; Water Safety:</strong> Check QLD Rural Fire Service bans before lighting campfires; use purchased firewood packs only (do not collect fallen refuge timber). Always carry drinking water (830–976 m altitude).</li>'+
         '<li><strong>Weather:</strong> Granite Belt nights drop sharply (winter frosts below 0 °C). Pack warm layers year-round and check forecasts before driving out.</li>'+
       '</ul>'+
     '</aside>';
@@ -178,7 +178,7 @@ function saveOfflinePack(btn,statusEl){
     return;
   }
   if(btn)btn.disabled=true;
-  if(statusEl){statusEl.className='hv-off-status';statusEl.textContent='Saving Offline Bush Pack (7 pages, 12 walks, 2,184 species & 161 nearby places — 3D aerial tiles need internet)…'}
+  if(statusEl){statusEl.className='hv-off-status';statusEl.textContent='Saving Offline Bush Pack (7 pages, 12 planned walks, 2,184 species & 161 nearby places — 3D aerial tiles need internet)…'}
   var cacheViaApi=function(){
     if(!('caches' in window))return Promise.resolve({ok:false,cached:0,total:OFFLINE_URLS.length,failed:OFFLINE_URLS.length,reason:'Cache API unavailable in this browser.'});
     return caches.open(CACHE_NAME).then(function(cache){
@@ -221,7 +221,7 @@ function saveOfflinePack(btn,statusEl){
     if(statusEl){
       if(allOk){
         statusEl.className='hv-off-status ok';
-        statusEl.textContent='Ready offline: '+res.cached+' of '+res.total+' core bush files cached. Saves 7 pages, 12 walks, 2,184 species & 161 nearby places offline (3D aerial tiles need internet).';
+        statusEl.textContent='Ready offline: '+res.cached+' of '+res.total+' core bush files cached. Saves 7 pages, 12 planned walks, 2,184 species & 161 nearby places offline (3D aerial tiles need internet).';
         try{localStorage.setItem('hv_offline_saved',JSON.stringify({at:new Date().toISOString(),cached:res.cached,total:res.total}))}catch(_){}
       }else{
         statusEl.className='hv-off-status';
@@ -276,7 +276,7 @@ function buildToolsHtml(opts){
     '<details class="hv-tool-fold" id="hvOfflineFold"'+openOffline+'>'+
       '<summary><span>Offline Bush Pack &amp; Printable 000 Camp Safety Card</span><span class="hv-tbadge">Zero-signal ready</span></summary>'+
       '<div class="hv-tool-body">'+
-        '<p class="muted">Mobile signal drops out in Granite Belt valleys. Saves 7 pages, 12 walks, 2,184 species &amp; 161 nearby places offline (3D aerial tiles need internet).</p>'+
+        '<p class="muted">Mobile signal drops out in Granite Belt valleys. Saves 7 pages, 12 planned walks, 2,184 species &amp; 161 nearby places offline (3D aerial tiles need internet).</p>'+
         '<div class="hv-off-row">'+
           '<button type="button" class="hv-off-btn" data-save-offline>Save Offline Before You Drive Out</button>'+
           '<button type="button" class="btn line" data-print-camp>Print 000 Camp Safety Card</button>'+
@@ -340,16 +340,16 @@ function mountWalksLog(){
   box.setAttribute('aria-labelledby','hvLogH');
   box.innerHTML=
     '<div class="hv-log-top">'+
-      '<div><p class="eyebrow" style="margin:0 0 .2rem">Your walks log, saved on this device</p><h3 id="hvLogH" style="margin:0;font:400 1.45rem/1.15 var(--f-display)">My Walks &amp; Species Log</h3></div>'+
-      '<strong id="hvLogCount" role="status" aria-live="polite" style="font:700 1rem/1.2 var(--f-mono);color:#2c4a34">0 of 12 walks completed</strong>'+
+      '<div><p class="eyebrow" style="margin:0 0 .2rem">Your walks log, for when the walks open</p><h3 id="hvLogH" style="margin:0;font:400 1.45rem/1.15 var(--f-display)">My Walks &amp; Species Log</h3></div>'+
+      '<strong id="hvLogCount" role="status" aria-live="polite" style="font:700 1rem/1.2 var(--f-mono);color:#2c4a34">0 of 12 planned walks ticked</strong>'+
     '</div>'+
     '<div class="hv-log-bar" aria-hidden="true"><i id="hvLogFill"></i></div>'+
     '<details id="hvLogDetails">'+
-      '<summary>Tick completed walks (12) &amp; record spotted wildlife notes</summary>'+
+      '<summary>Planned walks to tick off once open (12) &amp; wildlife notes</summary>'+
       '<div style="display:grid;gap:.85rem;padding-top:.55rem">'+
         '<div class="hv-log-walks" id="hvLogWalkChecks"></div>'+
         '<div style="border-top:1px solid #d3d2c9;padding-top:.75rem;display:grid;gap:.55rem">'+
-          '<strong style="font-size:.95rem;color:#2c4a34">Spotted wildlife &amp; trail notes (saved offline on this device)</strong>'+
+          '<strong style="font-size:.95rem;color:#2c4a34">Spotted wildlife &amp; notes (saved on this device)</strong>'+
           '<form class="hv-sight-form" id="hvSightForm">'+
             '<input type="text" id="hvSightSpecies" placeholder="Species (e.g. Superb Lyrebird, Koala)" required maxlength="80" aria-label="Species spotted">'+
             '<input type="text" id="hvSightNote" placeholder="Walk / note (e.g. Heard near Granite Knoll at dawn)" maxlength="140" aria-label="Sighting note">'+
@@ -404,7 +404,7 @@ function mountWalksLog(){
         }
       }
     });
-    if(countEl)countEl.textContent=doneCount+' of '+total+' walks completed';
+    if(countEl)countEl.textContent=doneCount+' of '+total+' planned walks ticked';
     if(fillEl)fillEl.style.width=Math.round((doneCount/Math.max(1,total))*100)+'%';
   }
 
@@ -500,7 +500,7 @@ function mountWildlifeSightingDrawer(){
   box.className='hv-tool-fold';
   box.style.marginBottom='1rem';
   box.innerHTML=
-    '<summary><span>My Wildlife Sightings Log (offline IndexedDB)</span><span class="hv-tbadge" id="hvWildSightCount">0 logged</span></summary>'+
+    '<summary><span>My Wildlife Sightings Log (saved on this device)</span><span class="hv-tbadge" id="hvWildSightCount">0 logged</span></summary>'+
     '<div class="hv-tool-body">'+
       '<form class="hv-sight-form" id="hvWildSightForm">'+
         '<input type="text" id="hvWildSpIn" placeholder="Species spotted (e.g. Turquoise Parrot)" required maxlength="80" aria-label="Species spotted">'+
